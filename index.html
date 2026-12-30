@@ -1,0 +1,4613 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CurhatYuk 💌 + AI Temen Curhat — Ruang Curhat Anonim &amp; Nyaman</title>
+  <meta name="description" content="CurhatYuk adalah ruang curhat anonim yang aman, aesthetic, dan dilengkapi AI Temen Curhat yang hangat dan suportif." />
+
+  <!-- Font rounded & cute: Quicksand & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. VARIABEL TEMA & WARNA (MUDAH DIEDIT)
+       ===================================================================== */
+    :root {
+      /* Light Mode: Pink pastel, ungu muda, putih */
+      --bg-base: #fff6fa;
+      --bg-grad-1: rgba(255, 194, 224, 0.55);
+      --bg-grad-2: rgba(216, 191, 255, 0.52);
+      --bg-grad-3: rgba(255, 232, 243, 0.7);
+
+      --surface: #ffffff;
+      --surface-soft: #fdf7fc;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --border: rgba(236, 168, 206, 0.34);
+      --border-strong: rgba(216, 148, 224, 0.55);
+
+      --text: #2e2038;
+      --text-soft: #665273;
+      --text-muted: #9683a3;
+
+      --pink: #f472b6;
+      --pink-deep: #db2777;
+      --pink-soft: #fce7f3;
+      --purple: #a78bfa;
+      --purple-deep: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --accent-grad: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+      --accent-grad-hover: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+
+      --shadow-sm: 0 4px 14px -6px rgba(196, 120, 178, 0.22);
+      --shadow-md: 0 12px 32px -14px rgba(192, 114, 174, 0.26);
+      --shadow-lg: 0 24px 60px -20px rgba(124, 58, 138, 0.28);
+
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --success: #059669;
+      --success-soft: #d1fae5;
+
+      /* Radius & Layout */
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --header-h: 68px;
+      --max-w: 640px;
+
+      /* Typography */
+      --font-head: 'Quicksand', ui-rounded, 'Segoe UI', system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      --font-body: 'Poppins', system-ui, -apple-system, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    }
+
+    /* Dark Mode: Cozy Midnight Plum + Glow Pink & Ungu */
+    [data-theme="dark"] {
+      --bg-base: #140f1d;
+      --bg-grad-1: rgba(244, 114, 182, 0.14);
+      --bg-grad-2: rgba(167, 139, 250, 0.16);
+      --bg-grad-3: rgba(88, 28, 135, 0.12);
+
+      --surface: #20182e;
+      --surface-soft: #291f3a;
+      --surface-glass: rgba(28, 21, 41, 0.84);
+      --border: rgba(216, 180, 254, 0.15);
+      --border-strong: rgba(244, 114, 182, 0.38);
+
+      --text: #f9f0fc;
+      --text-soft: #cab8d9;
+      --text-muted: #9884ab;
+
+      --pink-soft: rgba(244, 114, 182, 0.17);
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --danger-soft: rgba(244, 63, 94, 0.18);
+      --success-soft: rgba(16, 185, 129, 0.18);
+
+      --shadow-sm: 0 4px 16px -6px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.72);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-grad-1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, var(--bg-grad-2) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, var(--bg-grad-3) 0%, transparent 50%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background-color 0.35s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Hide scrollbar helper for horizontal pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =====================================================================
+       3. HEADER STICKY (GLASSMORPHISM)
+       ===================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .logo:hover { transform: scale(1.03); }
+
+    .logo-text {
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+    }
+
+    .nav-pill {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      color: var(--text-soft);
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill:hover { color: var(--text); }
+
+    .nav-pill.active {
+      background: var(--surface);
+      color: var(--pink-deep);
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .nav-pill.active {
+      color: #f9a8d4;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.12rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      transform: translateY(-1px) scale(1.04);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(236, 72, 153, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent-grad-hover);
+      box-shadow: 0 12px 26px -8px rgba(192, 132, 252, 0.72);
+    }
+
+    .btn-primary:active { transform: translateY(0) scale(0.97); }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Compact header button text on narrow phones */
+    .btn-header-write .label-full { display: none; }
+    .btn-header-write .label-short { display: inline; }
+
+    /* =====================================================================
+       4. LAYOUT UTAMA
+       ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 18px 14px 104px;
+    }
+
+    .page-view { display: none; animation: fadeUp 0.35s ease; }
+    .page-view.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       5. STATISTIK ATAS & HERO MINI
+       ===================================================================== */
+    .hero-banner {
+      text-align: center;
+      padding: 8px 6px 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.38rem, 4.5vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-2px); }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .stat-card.pink::after {
+      background: radial-gradient(circle at 100% 0%, var(--pink-soft) 0%, transparent 65%);
+    }
+
+    .stat-card.purple::after {
+      background: radial-gradient(circle at 100% 0%, var(--purple-soft) 0%, transparent 65%);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .stat-card.pink .stat-icon { background: var(--pink-soft); }
+    .stat-card.purple .stat-icon { background: var(--purple-soft); }
+
+    .stat-info { z-index: 1; min-width: 0; }
+
+    .stat-value {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .stat-value.bump { animation: popNum 0.35s ease; }
+
+    @keyframes popNum {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.24); color: var(--pink-deep); }
+      100% { transform: scale(1); }
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* Quick Prompt Composer Bar */
+    .quick-write {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-write:hover {
+      transform: translateY(-2px);
+      border-style: solid;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quick-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .quick-placeholder {
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .quick-badge {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .quick-badge { color: #f9a8d4; }
+
+    /* =====================================================================
+       6. SEARCH, FILTER KATEGORI & SORT
+       ===================================================================== */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-sort-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 36px 0 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .search-input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.18);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      display: none;
+      place-items: center;
+    }
+
+    .search-clear.show { display: grid; }
+
+    .sort-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .sort-btn {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--text-soft);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .sort-btn.active {
+      background: var(--accent-grad);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(236, 72, 153, 0.6);
+    }
+
+    .category-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+    }
+
+    .cat-pill {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .cat-pill.active {
+      background: var(--text);
+      color: var(--bg-base);
+      border-color: var(--text);
+    }
+
+    /* =====================================================================
+       7. FEED CARD CURHATAN (INSTAGRAM / THREADS STYLE)
+       ===================================================================== */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .curhat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: cardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .curhat-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .curhat-card.highlighted {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.28), var(--shadow-md);
+      animation: pulseHighlight 1.6s ease 2;
+    }
+
+    @keyframes pulseHighlight {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.012); }
+    }
+
+    .curhat-card.new-post {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.22), var(--shadow-md);
+    }
+
+    /* Rank Badge khusus halaman Trending */
+    .rank-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 11px;
+      background: var(--purple-soft);
+      color: var(--purple-deep);
+    }
+
+    .rank-ribbon.top-1 {
+      background: linear-gradient(135deg, #fde68a, #fbcfe8);
+      color: #6b2150;
+    }
+
+    .rank-ribbon.top-2 {
+      background: linear-gradient(135deg, #e2e8f0, #ddd6fe);
+      color: #3b2d54;
+    }
+
+    .rank-ribbon.top-3 {
+      background: linear-gradient(135deg, #fed7aa, #fce7f3);
+      color: #713245;
+    }
+
+    [data-theme="dark"] .rank-ribbon { color: #d8b4fe; }
+    [data-theme="dark"] .rank-ribbon.top-1 { color: #581c42; }
+    [data-theme="dark"] .rank-ribbon.top-2 { color: #2e2144; }
+    [data-theme="dark"] .rank-ribbon.top-3 { color: #5c2635; }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      border: 2px solid var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .author-meta { min-width: 0; }
+
+    .author-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .post-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.25;
+    }
+
+    .badge-mood {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    /* Warna lembut per kategori */
+    .badge-cat-Cinta    { background: #fce7f3; color: #be185d; }
+    .badge-cat-Kuliah   { background: #e0f2fe; color: #0369a1; }
+    .badge-cat-Keluarga { background: #fef3c7; color: #b45309; }
+    .badge-cat-Teman    { background: #dcfce7; color: #15803d; }
+    .badge-cat-Galau    { background: #f3e8ff; color: #6d28d9; }
+    .badge-cat-Random   { background: #ffedd5; color: #c2410c; }
+
+    [data-theme="dark"] .badge-cat-Cinta    { background: rgba(244, 114, 182, 0.2); color: #f9a8d4; }
+    [data-theme="dark"] .badge-cat-Kuliah   { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    [data-theme="dark"] .badge-cat-Keluarga { background: rgba(251, 191, 36, 0.18); color: #fcd34d; }
+    [data-theme="dark"] .badge-cat-Teman    { background: rgba(74, 222, 128, 0.18); color: #86efac; }
+    [data-theme="dark"] .badge-cat-Galau    { background: rgba(192, 132, 252, 0.22); color: #d8b4fe; }
+    [data-theme="dark"] .badge-cat-Random   { background: rgba(251, 146, 60, 0.18); color: #fdba74; }
+
+    .btn-report-top {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: background 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-report-top:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Isi curhat */
+    .card-body {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .reported-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .reported-banner button {
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* Baris Reaksi */
+    .reactions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .react-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .react-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .react-btn:active { transform: scale(0.92); }
+
+    .react-btn .react-count {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .react-btn.active {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: var(--pink-deep);
+      animation: reactPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .react-btn[data-react="sedih"].active {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    .react-btn[data-react="relate"].active {
+      background: #ffedd5;
+      border-color: #fb923c;
+      color: #c2410c;
+    }
+
+    .react-btn[data-react="peluk"].active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple-deep);
+    }
+
+    [data-theme="dark"] .react-btn.active { color: #f9a8d4; }
+    [data-theme="dark"] .react-btn[data-react="sedih"].active { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    [data-theme="dark"] .react-btn[data-react="relate"].active { background: rgba(251, 146, 60, 0.22); color: #fdba74; }
+    [data-theme="dark"] .react-btn[data-react="peluk"].active { color: #d8b4fe; }
+
+    @keyframes reactPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    /* Footer Aksi: Komentar, Share, Laporkan */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .action-btn.report:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .action-btn.open {
+      background: var(--purple-soft);
+      color: var(--purple-deep);
+    }
+
+    [data-theme="dark"] .action-btn.open { color: #d8b4fe; }
+
+    /* =====================================================================
+       8. PANEL KOMENTAR ANONIM
+       ===================================================================== */
+    .comments-section {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.25s ease;
+    }
+
+    .comments-section.open { display: block; }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .comment-empty {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 12px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .comment-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .comment-content { flex: 1; min-width: 0; }
+
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .comment-author {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .comment-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .comment-text {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .comment-input-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .comment-input {
+      width: 100%;
+      min-height: 42px;
+      max-height: 110px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .comment-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+    }
+
+    .btn-comment-send {
+      height: 42px;
+      padding: 0 15px;
+      border-radius: 16px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn-comment-send:hover { transform: translateY(-1px); }
+    .btn-comment-send:active { transform: scale(0.95); }
+
+    /* =====================================================================
+       9. EMPTY STATE
+       ===================================================================== */
+    .empty-state {
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 40px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .empty-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .empty-desc {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    /* =====================================================================
+       10. HALAMAN TRENDING & ABOUT
+       ===================================================================== */
+    .page-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, var(--pink-soft) 0%, var(--purple-soft) 100%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .page-header-card > * { position: relative; z-index: 1; }
+
+    .page-title {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .page-desc {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .trending-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .mini-stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+
+    .about-hero-quote {
+      font-family: var(--font-head);
+      font-size: 1.18rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 18px 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+      color: var(--text);
+      margin-bottom: 16px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .about-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .about-feature {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .about-feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-feature h3 {
+      font-family: var(--font-head);
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .about-feature p {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .about-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-danger-outline {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: var(--danger);
+      background: var(--danger-soft);
+      transition: transform 0.16s ease;
+    }
+
+    .btn-danger-outline:hover { transform: translateY(-1px); }
+
+    /* =====================================================================
+       11. MODAL (TULIS CURHAT & LAPORKAN)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(24, 15, 36, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      animation: fadeBg 0.22s ease;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @keyframes fadeBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px 28px 0 0;
+      padding: 20px 20px 24px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(42px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s ease;
+    }
+
+    .modal-close:hover { transform: rotate(90deg); }
+
+    .anon-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+
+    .anon-preview-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .anon-shuffle {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--purple-deep);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--purple-soft);
+    }
+
+    [data-theme="dark"] .anon-shuffle { color: #d8b4fe; }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-choice {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text-soft);
+      transition: all 0.16s ease;
+    }
+
+    .chip-choice:hover { border-color: var(--border-strong); }
+
+    .chip-choice.selected {
+      background: var(--accent-grad);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px -4px rgba(236, 72, 153, 0.55);
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .mood-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 9px 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      transition: all 0.16s ease;
+    }
+
+    .mood-choice .emoji { font-size: 1.35rem; line-height: 1; }
+    .mood-choice .label { font-family: var(--font-head); font-size: 0.72rem; font-weight: 700; color: var(--text-soft); }
+
+    .mood-choice.selected {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mood-choice.selected .label { color: var(--pink-deep); }
+    [data-theme="dark"] .mood-choice.selected .label { color: #f9a8d4; }
+
+    .curhat-textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .curhat-textarea:focus {
+      border-color: var(--pink);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
+    }
+
+    .textarea-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .char-counter {
+      font-family: var(--font-head);
+      font-weight: 700;
+    }
+
+    .char-counter.warn { color: #d97706; }
+    .char-counter.limit { color: var(--danger); }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--danger);
+      font-weight: 500;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .form-error.show { display: block; }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .report-reasons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .report-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: border-color 0.18s ease;
+    }
+
+    .report-option:has(input:checked) {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .report-option input { accent-color: var(--danger); }
+
+    /* =====================================================================
+       12. NAVIGASI BAWAH (MOBILE-FIRST)
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: var(--radius-md);
+      transition: color 0.18s ease;
+    }
+
+    .bottom-nav-item .nav-ico { font-size: 1.25rem; line-height: 1.1; }
+    .bottom-nav-item.active { color: var(--pink-deep); }
+    [data-theme="dark"] .bottom-nav-item.active { color: #f9a8d4; }
+
+    .bottom-nav-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      color: #ffffff;
+      font-size: 1.55rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px -6px rgba(236, 72, 153, 0.72);
+      transform: translateY(-10px);
+      transition: transform 0.18s ease;
+    }
+
+    .bottom-nav-fab:active { transform: translateY(-8px) scale(0.94); }
+
+    /* =====================================================================
+       13. TOAST & ANIMASI EMOJI MELAYANG
+       ===================================================================== */
+    .toast-wrap {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 400px);
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg-base);
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+    }
+
+    .toast.fade-out {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: all 0.25s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .float-emoji {
+      position: fixed;
+      z-index: 150;
+      font-size: 1.45rem;
+      pointer-events: none;
+      animation: floatUp 0.9s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      50% { opacity: 1; transform: translate(-50%, -34px) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -68px) scale(0.9); }
+    }
+
+    /* =====================================================================
+       14. RESPONSIF DESKTOP / TABLET
+       ===================================================================== */
+    @media (min-width: 768px) {
+      .nav-desktop { display: inline-flex; }
+      .bottom-nav { display: none; }
+      .container { padding: 26px 16px 64px; }
+      .btn-header-write .label-full { display: inline; }
+      .btn-header-write .label-short { display: none; }
+      .curhat-card { padding: 22px; }
+      .modal-backdrop { align-items: center; padding: 20px; }
+      .modal-sheet { border-radius: 28px; padding: 24px; }
+      .modal-handle { display: none; }
+      .category-bar { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
+      .toast-wrap { bottom: 26px; }
+    }
+
+    @media (max-width: 440px) {
+      .search-sort-row { flex-direction: column; align-items: stretch; }
+      .sort-toggle { align-self: flex-end; }
+      .mood-grid { gap: 5px; }
+      .mood-choice .label { font-size: 0.66rem; }
+      .stat-card { padding: 12px; gap: 10px; }
+      .stat-icon { width: 38px; height: 38px; font-size: 1.15rem; }
+      .stat-value { font-size: 1.25rem; }
+      .bottom-nav-item { padding: 4px 6px; font-size: 0.67rem; }
+      .bottom-nav-fab { width: 46px; height: 46px; font-size: 1.4rem; }
+    }
+
+    /* =====================================================================
+       15. AI TEMEN CURHAT (CHAT WHATSAPP STYLE, MOOD, QUOTE, NAPAS 4-4-4)
+       ===================================================================== */
+
+    /* Promo card mungil di Beranda agar pengguna langsung notice fitur AI */
+    .ai-promo-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(125deg, #fff0f7 0%, #f5edff 100%);
+      border: 1.5px solid rgba(244, 114, 182, 0.36);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    [data-theme="dark"] .ai-promo-card {
+      background: linear-gradient(125deg, rgba(244, 114, 182, 0.16) 0%, rgba(167, 139, 250, 0.18) 100%);
+      border-color: rgba(244, 114, 182, 0.34);
+    }
+
+    .ai-promo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--pink);
+    }
+
+    .ai-promo-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      display: grid;
+      place-items: center;
+      font-size: 1.38rem;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .ai-promo-avatar {
+      background: #2b203d;
+      border-color: rgba(244, 114, 182, 0.5);
+    }
+
+    .ai-online-dot {
+      position: absolute;
+      right: -1px;
+      bottom: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #34d399;
+      border: 2px solid #ffffff;
+    }
+
+    [data-theme="dark"] .ai-online-dot {
+      border-color: #20182e;
+    }
+
+    .ai-promo-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-promo-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ai-new-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .ai-promo-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .ai-promo-cta {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -6px rgba(236, 72, 153, 0.65);
+    }
+
+    /* Shell Halaman AI Chat */
+    .ai-chat-shell {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      height: calc(100dvh - 178px);
+      min-height: 490px;
+      max-height: 700px;
+    }
+
+    @media (min-width: 768px) {
+      .ai-chat-shell {
+        height: calc(100dvh - 134px);
+        min-height: 540px;
+        max-height: 740px;
+      }
+    }
+
+    /* Header Chat ala WhatsApp */
+    .ai-chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(120deg, #ffe4f1 0%, #f3e8ff 100%);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .ai-chat-header {
+      background: linear-gradient(120deg, rgba(244, 114, 182, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%);
+    }
+
+    .ai-head-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .ai-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      display: grid;
+      place-items: center;
+      font-size: 1.32rem;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .ai-avatar {
+      background: #2b203d;
+      border-color: rgba(244, 114, 182, 0.55);
+    }
+
+    .ai-head-info { min-width: 0; }
+
+    .ai-head-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-head-status {
+      font-size: 0.73rem;
+      color: #059669;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    [data-theme="dark"] .ai-head-status {
+      color: #6ee7b7;
+    }
+
+    .ai-head-status.typing {
+      color: var(--pink-deep);
+    }
+
+    [data-theme="dark"] .ai-head-status.typing {
+      color: #f9a8d4;
+    }
+
+    .ai-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .ai-reset-btn {
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .ai-reset-btn {
+      background: rgba(32, 24, 46, 0.7);
+    }
+
+    .ai-reset-btn:hover {
+      color: var(--pink-deep);
+      border-color: var(--pink);
+    }
+
+    /* Bar Pilihan Mood & Tombol Bantuan di Atas Chat */
+    .ai-toolbar {
+      padding: 10px 12px 9px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ai-mood-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 1px 1px 2px;
+    }
+
+    .ai-mood-label {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-right: 2px;
+    }
+
+    .ai-mood-pill {
+      font-family: var(--font-head);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .ai-mood-pill:hover {
+      border-color: var(--pink);
+      transform: translateY(-1px);
+    }
+
+    .ai-mood-pill.active {
+      background: #fce7f3;
+      border-color: var(--pink);
+      color: var(--pink-deep);
+      box-shadow: 0 3px 10px -4px rgba(244, 114, 182, 0.55);
+    }
+
+    [data-theme="dark"] .ai-mood-pill.active {
+      background: rgba(244, 114, 182, 0.24);
+      color: #fbcfe8;
+    }
+
+    .ai-quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ai-tool-btn {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ai-tool-btn:hover { transform: translateY(-1px); }
+    .ai-tool-btn:active { transform: scale(0.96); }
+
+    .ai-tool-btn.encourage {
+      background: linear-gradient(135deg, #fff1f7 0%, #fce7f3 100%);
+      border: 1.5px solid rgba(244, 114, 182, 0.45);
+      color: #be185d;
+    }
+
+    [data-theme="dark"] .ai-tool-btn.encourage {
+      background: rgba(244, 114, 182, 0.18);
+      border-color: rgba(244, 114, 182, 0.42);
+      color: #fbcfe8;
+    }
+
+    .ai-tool-btn.breathe {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 100%);
+      border: 1.5px solid rgba(167, 139, 250, 0.45);
+      color: #6d28d9;
+    }
+
+    [data-theme="dark"] .ai-tool-btn.breathe {
+      background: rgba(167, 139, 250, 0.2);
+      border-color: rgba(167, 139, 250, 0.42);
+      color: #ddd6fe;
+    }
+
+    /* Area Pesan Chat (Background ala wallpaper WhatsApp pastel) */
+    .ai-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(rgba(244, 114, 182, 0.13) 1.3px, transparent 1.3px),
+        radial-gradient(rgba(192, 132, 252, 0.1) 1.1px, transparent 1.1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      scroll-behavior: smooth;
+    }
+
+    [data-theme="dark"] .ai-chat-messages {
+      background-color: #191225;
+      background-image:
+        radial-gradient(rgba(244, 114, 182, 0.11) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(167, 139, 250, 0.08) 1.1px, transparent 1.1px);
+    }
+
+    .ai-chat-messages::-webkit-scrollbar { width: 5px; }
+    .ai-chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(244, 114, 182, 0.35);
+      border-radius: 99px;
+    }
+
+    .chat-date-chip {
+      align-self: center;
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 2px;
+    }
+
+    [data-theme="dark"] .chat-date-chip {
+      background: rgba(38, 28, 56, 0.85);
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      max-width: 100%;
+      animation: bubbleIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .chat-row.ai {
+      justify-content: flex-start;
+    }
+
+    .chat-row.user {
+      justify-content: flex-end;
+    }
+
+    .chat-mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #fbcfe8;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .chat-mini-avatar {
+      background: #2a1e3c;
+      border-color: rgba(244, 114, 182, 0.45);
+    }
+
+    .chat-bubble {
+      max-width: min(82%, 440px);
+      padding: 10px 13px 7px;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      position: relative;
+      box-shadow: 0 3px 12px -6px rgba(138, 72, 128, 0.24);
+    }
+
+    /* Bubble AI: Putih */
+    .chat-bubble.ai {
+      background: #ffffff;
+      color: #2e2038;
+      border: 1px solid rgba(244, 114, 182, 0.22);
+      border-radius: 18px 18px 18px 5px;
+    }
+
+    [data-theme="dark"] .chat-bubble.ai {
+      background: #281e3a;
+      color: #f8eefa;
+      border-color: rgba(216, 180, 254, 0.2);
+    }
+
+    /* Bubble User: Pink pastel */
+    .chat-bubble.user {
+      background: linear-gradient(135deg, #ffd6ea 0%, #f9b8db 100%);
+      color: #3b1936;
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      border-radius: 18px 18px 5px 18px;
+    }
+
+    [data-theme="dark"] .chat-bubble.user {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.38) 0%, rgba(219, 39, 119, 0.34) 100%);
+      color: #fff2f8;
+      border-color: rgba(249, 168, 212, 0.4);
+    }
+
+    /* Bubble spesial: Kata Penyemangat */
+    .chat-bubble.quote-card {
+      background: linear-gradient(140deg, #ffffff 0%, #fff0f7 100%);
+      border: 1.5px solid #f9a8d4;
+      padding: 12px 14px 9px;
+    }
+
+    [data-theme="dark"] .chat-bubble.quote-card {
+      background: linear-gradient(140deg, #2b1f40 0%, #3a1f3d 100%);
+      border-color: rgba(244, 114, 182, 0.5);
+    }
+
+    .quote-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-head);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #db2777;
+      background: #fce7f3;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    [data-theme="dark"] .quote-tag {
+      background: rgba(244, 114, 182, 0.24);
+      color: #fbcfe8;
+    }
+
+    .quote-text {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .quote-again-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: #fce7f3;
+      color: #be185d;
+      transition: transform 0.15s ease;
+    }
+
+    [data-theme="dark"] .quote-again-btn {
+      background: rgba(244, 114, 182, 0.22);
+      color: #fbcfe8;
+    }
+
+    .quote-again-btn:hover { transform: scale(1.04); }
+
+    .chat-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1;
+    }
+
+    .chat-bubble.user .chat-meta {
+      color: rgba(88, 28, 72, 0.68);
+    }
+
+    [data-theme="dark"] .chat-bubble.user .chat-meta {
+      color: rgba(255, 232, 244, 0.75);
+    }
+
+    .chat-ticks {
+      font-size: 0.72rem;
+      color: #db2777;
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .chat-ticks {
+      color: #f9a8d4;
+    }
+
+    /* Indikator AI sedang mengetik */
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 2px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f472b6;
+      opacity: 0.45;
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Input bar di bawah ala WhatsApp */
+    .ai-chat-input-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .ai-chat-input {
+      flex: 1;
+      min-height: 44px;
+      max-height: 112px;
+      padding: 11px 16px;
+      border-radius: 22px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .ai-chat-input::placeholder { color: var(--text-muted); }
+
+    .ai-chat-input:focus {
+      border-color: var(--pink);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.18);
+    }
+
+    .ai-send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 7px 16px -6px rgba(236, 72, 153, 0.72);
+      transition: transform 0.16s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .ai-send-btn:hover { transform: translateY(-1px) scale(1.04); filter: brightness(1.04); }
+    .ai-send-btn:active { transform: scale(0.93); }
+    .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Modal Latihan Napas 4-4-4 */
+    .breath-sheet {
+      text-align: center;
+      max-width: 430px;
+    }
+
+    .breath-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    .breath-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .breath-step-chip {
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .breath-step-chip.active {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: var(--pink-deep);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .breath-step-chip.active {
+      color: #fbcfe8;
+    }
+
+    .breath-stage {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .breath-ring-outer {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249, 168, 212, 0.25) 0%, rgba(196, 181, 253, 0.14) 65%, transparent 72%);
+      display: grid;
+      place-items: center;
+    }
+
+    .breath-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f9a8d4 0%, #c4b5fd 100%);
+      box-shadow: 0 12px 34px -8px rgba(244, 114, 182, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transform: scale(0.86);
+      transition: transform 4s ease-in-out, box-shadow 0.6s ease, background 0.6s ease;
+      will-change: transform;
+    }
+
+    .breath-circle.inhale {
+      transform: scale(1.38);
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+      box-shadow: 0 0 0 12px rgba(244, 114, 182, 0.18), 0 16px 40px -8px rgba(236, 72, 153, 0.6);
+    }
+
+    .breath-circle.hold {
+      transform: scale(1.38);
+      background: linear-gradient(135deg, #c084fc 0%, #f9a8d4 100%);
+      box-shadow: 0 0 0 18px rgba(192, 132, 252, 0.22), 0 16px 40px -8px rgba(167, 139, 250, 0.6);
+    }
+
+    .breath-circle.exhale {
+      transform: scale(0.84);
+      background: linear-gradient(135deg, #fbcfe8 0%, #ddd6fe 100%);
+      box-shadow: 0 8px 24px -10px rgba(192, 132, 252, 0.45);
+    }
+
+    .breath-count {
+      font-family: var(--font-head);
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(88, 28, 135, 0.25);
+    }
+
+    .breath-phase-inner {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 6px rgba(88, 28, 135, 0.22);
+    }
+
+    .breath-guide {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      min-height: 1.5em;
+    }
+
+    .breath-cycle-info {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      margin-bottom: 18px;
+    }
+
+    .breath-actions {
+      display: flex;
+      gap: 9px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 440px) {
+      .ai-promo-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .ai-promo-cta { padding: 6px 10px; font-size: 0.74rem; }
+      .ai-chat-shell {
+        height: calc(100dvh - 168px);
+        min-height: 440px;
+        border-radius: 22px;
+      }
+      .chat-bubble { max-width: 86%; font-size: 0.87rem; }
+      .ai-tool-btn { font-size: 0.76rem; padding: 7px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       HEADER STICKY
+       ===================================================================== -->
+  <header class="header">
+    <div class="header-inner">
+      <button class="logo" id="logoBtn" aria-label="Kembali ke Beranda CurhatYuk">
+        <span class="logo-text">CurhatYuk</span>
+        <span>💌</span>
+      </button>
+
+      <!-- Navigasi Desktop -->
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <button class="nav-pill active" data-page="feed">🏠 Beranda</button>
+        <button class="nav-pill" data-page="trending">🔥 Trending</button>
+        <button class="nav-pill" data-page="ai">✨ Temen AI</button>
+        <button class="nav-pill" data-page="about">💜 Tentang</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon" id="themeToggle" title="Ganti Dark / Light Mode" aria-label="Ganti tema gelap atau terang">
+          🌙
+        </button>
+        <button class="btn-primary btn-header-write" id="openWriteHeader">
+          <span>✍️</span>
+          <span class="label-full">Tulis Curhat</span>
+          <span class="label-short">Curhat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       KONTEN UTAMA
+       ===================================================================== -->
+  <main class="container">
+
+    <!-- ==================== HALAMAN 1: BERANDA / FEED ==================== -->
+    <section class="page-view active" id="page-feed" aria-label="Feed Curhatan">
+      <div class="hero-banner">
+        <h1 class="hero-title">Ruang Aman Buat Ceritain Isi Hati 🤍</h1>
+        <p class="hero-sub">100% anonim, tanpa login, bebas menghakimi. Tarik napas dulu, yuk cerita.</p>
+      </div>
+
+      <!-- Statistik Live -->
+      <div class="stats-grid">
+        <div class="stat-card pink">
+          <div class="stat-icon">💌</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statToday">0</div>
+            <div class="stat-label">Curhatan Hari Ini</div>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">🫂</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statHugs">0</div>
+            <div class="stat-label">Pelukan Terkirim</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Write Prompt -->
+      <button class="quick-write" id="quickWriteBtn" aria-label="Buka form tulis curhat anonim">
+        <div class="quick-avatar">🐰</div>
+        <span class="quick-placeholder">Ada yang mengganjal hari ini? Ceritain aja...</span>
+        <span class="quick-badge">+ Tulis</span>
+      </button>
+
+      <!-- Entry Card AI Temen Curhat -->
+      <button class="ai-promo-card" id="openAiPromoBtn" aria-label="Buka chat AI Temen Curhat">
+        <div class="ai-promo-avatar">
+          <span>🧸</span>
+          <span class="ai-online-dot" aria-hidden="true"></span>
+        </div>
+        <div class="ai-promo-text">
+          <div class="ai-promo-title">
+            <span>AI Temen Curhat</span>
+            <span class="ai-new-tag">BARU ✨</span>
+          </div>
+          <div class="ai-promo-sub">Pengen dibalesin langsung dengan hangat &amp; santai? Ngobrol sama aku yuk!</div>
+        </div>
+        <span class="ai-promo-cta">Chat →</span>
+      </button>
+
+      <!-- Search, Sort & Filter Kategori -->
+      <div class="controls-panel">
+        <div class="search-sort-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              class="search-input"
+              id="searchInput"
+              placeholder="Cari curhatan, mood, atau nama anonim..."
+              aria-label="Cari curhatan"
+            />
+            <button class="search-clear" id="searchClear" aria-label="Hapus pencarian">✕</button>
+          </div>
+          <div class="sort-toggle" role="group" aria-label="Urutkan curhatan">
+            <button class="sort-btn active" data-sort="terbaru">Terbaru</button>
+            <button class="sort-btn" data-sort="terpopuler">Terpopuler</button>
+          </div>
+        </div>
+
+        <div class="category-bar no-scrollbar" id="categoryFilterBar" role="tablist" aria-label="Filter kategori">
+          <!-- Diisi otomatis lewat JS -->
+        </div>
+      </div>
+
+      <!-- Daftar Card Curhatan -->
+      <div class="feed-list" id="feedList"></div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: TRENDING / TERPOPULER ==================== -->
+    <section class="page-view" id="page-trending" aria-label="Curhatan Terpopuler">
+      <div class="page-header-card">
+        <h2 class="page-title">🔥 Curhatan Terpopuler</h2>
+        <p class="page-desc">Curhatan yang paling banyak di-relate, dipeluk, dan dikomentari teman-teman CurhatYuk.</p>
+        <div class="trending-summary">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Total Interaksi</div>
+            <div class="mini-stat-val" id="trendTotalInteract">0</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Kategori Paling Ramai</div>
+            <div class="mini-stat-val" id="trendTopCategory">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed-list" id="trendingList"></div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: AI TEMEN CURHAT ==================== -->
+    <section class="page-view" id="page-ai" aria-label="AI Temen Curhat">
+      <div class="ai-chat-shell">
+        <!-- Header Chat -->
+        <div class="ai-chat-header">
+          <div class="ai-head-left">
+            <div class="ai-avatar">
+              <span>🧸</span>
+              <span class="ai-online-dot" aria-hidden="true"></span>
+            </div>
+            <div class="ai-head-info">
+              <div class="ai-head-name">Temen AI CurhatYuk ✨</div>
+              <div class="ai-head-status" id="aiStatusText">
+                <span class="ai-status-dot"></span>
+                <span>Online · siap dengerin kamu</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="ai-reset-btn" id="aiResetChatBtn" title="Mulai obrolan baru">
+            ↺ Reset
+          </button>
+        </div>
+
+        <!-- Toolbar Mood & Tombol Bantuan -->
+        <div class="ai-toolbar">
+          <div class="ai-mood-row no-scrollbar" role="group" aria-label="Pilih mood kamu sekarang">
+            <span class="ai-mood-label">Mood:</span>
+            <button type="button" class="ai-mood-pill" data-ai-mood="Sedih">😢 Sedih</button>
+            <button type="button" class="ai-mood-pill" data-ai-mood="Senang">😊 Senang</button>
+            <button type="button" class="ai-mood-pill" data-ai-mood="Marah">😠 Marah</button>
+            <button type="button" class="ai-mood-pill" data-ai-mood="Capek">😫 Capek</button>
+            <button type="button" class="ai-mood-pill" data-ai-mood="Galau">🥺 Galau</button>
+          </div>
+          <div class="ai-quick-actions">
+            <button type="button" class="ai-tool-btn encourage" id="btnEncourage">
+              <span>✨</span>
+              <span>Kata Penyemangat</span>
+            </button>
+            <button type="button" class="ai-tool-btn breathe" id="btnBreathe">
+              <span>🌬️</span>
+              <span>Napas Dulu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Chat Bubble -->
+        <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite">
+          <!-- Diisi otomatis lewat JS -->
+        </div>
+
+        <!-- Input Chat di Bawah (ala WhatsApp) -->
+        <form class="ai-chat-input-bar" id="aiChatForm">
+          <textarea
+            id="aiChatInput"
+            class="ai-chat-input"
+            rows="1"
+            maxlength="600"
+            placeholder="Cerita aja di sini yaa, aku dengerin..."
+            aria-label="Tulis curhatan untuk AI Temen Curhat"
+          ></textarea>
+          <button type="submit" class="ai-send-btn" id="aiSendBtn" aria-label="Kirim pesan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 4: ABOUT / TENTANG ==================== -->
+    <section class="page-view" id="page-about" aria-label="Tentang CurhatYuk">
+      <div class="about-card">
+        <div class="about-hero-quote">
+          "Aman 100% anonim, tidak ada data yang disimpan."
+        </div>
+        <h2 class="page-title" style="margin-bottom: 8px;">💜 Tentang CurhatYuk</h2>
+        <p class="page-desc" style="font-size: 0.92rem; line-height: 1.7;">
+          Kadang kita cuma butuh tempat buat meluapkan perasaan tanpa takut dihakimi, tanpa harus dikenal, dan tanpa ribet bikin akun.
+          <strong>CurhatYuk 💌</strong> hadir sebagai teman digital yang lembut buat menemani hari-harimu — entah lagi senang, sedih, galau, atau sekadar butuh pelukan virtual.
+        </p>
+
+        <div class="about-list">
+          <div class="about-feature">
+            <div class="about-feature-icon">🎭</div>
+            <div>
+              <h3>100% Anonim Tanpa Login</h3>
+              <p>Tidak perlu email, nomor HP, atau password. Setiap curhatan dan komentar otomatis memakai nama hewan acak yang lucu seperti Anonim Kelinci atau Anonim Kucing.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🛡️</div>
+            <div>
+              <h3>Tidak Ada Data Dikirim ke Server</h3>
+              <p>CurhatYuk berjalan sepenuhnya di browser kamu. Tidak ada pelacak, tidak ada database luar, dan tidak ada data pribadimu yang dikirim ke mana pun. Semua interaksi hanya tersimpan secara lokal di <code>LocalStorage</code> perangkatmu agar tidak hilang saat refresh.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">✨</div>
+            <div>
+              <h3>Filter Kata Kasar Otomatis</h3>
+              <p>Demi menjaga suasana tetap nyaman dan sehat, kata-kata kasar yang terdeteksi akan otomatis disensor menjadi <strong>***</strong> sebelum ditampilkan di feed.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🫂</div>
+            <div>
+              <h3>Saling Menguatkan</h3>
+              <p>Beri reaksi Suka, Sedih, Relate, atau kirim Peluk virtual — siapa tahu satu klik kecilmu bikin seseorang merasa tidak sendirian hari ini.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🧸</div>
+            <div>
+              <h3>AI Temen Curhat yang Hangat</h3>
+              <p>Butuh didengerin langsung? Ngobrol di tab <strong>Temen AI</strong> buat curhat ala WhatsApp, pilih mood, dapetin kata penyemangat acak, dan latihan napas 4-4-4 biar hati lebih tenang.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-footer-actions">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Dibuat dengan penuh kehangatan 💗</span>
+          <button class="btn-danger-outline" id="resetDataBtn">↺ Reset Data Demo</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       BOTTOM NAVIGATION BAR (MOBILE)
+       ===================================================================== -->
+  <nav class="bottom-nav" aria-label="Navigasi bawah mobile">
+    <button class="bottom-nav-item active" data-page="feed">
+      <span class="nav-ico">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button class="bottom-nav-item" data-page="trending">
+      <span class="nav-ico">🔥</span>
+      <span>Trending</span>
+    </button>
+    <button class="bottom-nav-fab" id="fabWriteBtn" aria-label="Tulis curhat baru">＋</button>
+    <button class="bottom-nav-item" data-page="ai">
+      <span class="nav-ico">✨</span>
+      <span>Temen AI</span>
+    </button>
+    <button class="bottom-nav-item" data-page="about">
+      <span class="nav-ico">💜</span>
+      <span>Tentang</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL: TULIS CURHAT ANONIM
+       ===================================================================== -->
+  <div class="modal-backdrop" id="writeModal" role="dialog" aria-modal="true" aria-labelledby="writeModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="writeModalTitle">Tulis Curhat Anonim 💌</h2>
+        <button class="modal-close" data-close="writeModal" aria-label="Tutup modal">✕</button>
+      </div>
+
+      <!-- Preview Nama Anonim Acak -->
+      <div class="anon-preview">
+        <div class="anon-preview-left">
+          <span id="previewAvatar" style="font-size: 1.25rem;">🐰</span>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">Kamu akan tampil sebagai:</div>
+            <div id="previewName" style="font-family: var(--font-head); font-weight: 700;">Anonim Kelinci</div>
+          </div>
+        </div>
+        <button type="button" class="anon-shuffle" id="shuffleAnonBtn">🔀 Acak</button>
+      </div>
+
+      <form id="curhatForm" novalidate>
+        <!-- Pilih Kategori -->
+        <div class="form-group">
+          <label class="form-label">Pilih Kategori</label>
+          <div class="chip-grid" id="modalCategoryChoices"></div>
+        </div>
+
+        <!-- Pilih Emoji Mood -->
+        <div class="form-group">
+          <label class="form-label">Gimana Mood Kamu Sekarang?</label>
+          <div class="mood-grid" id="modalMoodChoices"></div>
+        </div>
+
+        <!-- Isi Curhat -->
+        <div class="form-group">
+          <label class="form-label" for="curhatInput">Ceritain Isi Hatimu</label>
+          <textarea
+            id="curhatInput"
+            class="curhat-textarea"
+            maxlength="500"
+            placeholder="Tulis apa aja yang lagi kamu rasain... Aman kok, nggak ada yang tahu ini kamu 🤍"
+          ></textarea>
+          <div class="textarea-meta">
+            <span>Filter kata kasar aktif otomatis (→ ***)</span>
+            <span class="char-counter" id="charCounter">0 / 500</span>
+          </div>
+        </div>
+
+        <p class="form-error" id="formError"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-close="writeModal">Batal</button>
+          <button type="submit" class="btn-primary" id="submitCurhatBtn">
+            <span>🚀</span> Kirim Anonim
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: LAPORKAN CURHATAN
+       ===================================================================== -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="reportModalTitle">Laporkan Curhatan 🚩</h2>
+        <button class="modal-close" data-close="reportModal" aria-label="Tutup modal laporan">✕</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-soft);">
+        Bantu jaga CurhatYuk tetap aman dan nyaman. Pilih alasan kenapa curhatan ini perlu dilaporkan:
+      </p>
+
+      <form id="reportForm">
+        <div class="report-reasons">
+          <label class="report-option">
+            <input type="radio" name="reason" value="Ujaran kebencian atau bullying" checked />
+            <span>Ujaran kebencian atau bullying</span>
+          </label>
+          <label class="report-option">
+            <input type="radio" name="reason" value="Konten kasar atau tidak pantas" />
+            <span>Konten kasar atau tidak pantas</span>
+          </label>
+          <label class="report-option">
+            <input type="radio" name="reason" value="Spam atau promosi" />
+            <span>Spam atau promosi</span>
+          </label>
+          <label class="report-option">
+            <input type="radio" name="reason" value="Membocorkan data pribadi seseorang" />
+            <span>Membocorkan data pribadi seseorang</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-close="reportModal">Batal</button>
+          <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #f43f5e, #e11d48);">
+            Kirim Laporan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: LATIHAN NAPAS DULU (4-4-4)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="breathModal" role="dialog" aria-modal="true" aria-labelledby="breathModalTitle">
+    <div class="modal-sheet breath-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="breathModalTitle">Napas Dulu Yuk 🌬️</h2>
+        <button class="modal-close" data-close="breathModal" aria-label="Tutup latihan napas">✕</button>
+      </div>
+      <p class="breath-subtitle">
+        Ikutin iramanya pelan-pelan yaa: 4 detik tarik, 4 detik tahan, 4 detik buang.
+      </p>
+
+      <div class="breath-steps" aria-label="Tahapan napas">
+        <div class="breath-step-chip" id="breathChipInhale">1. Tarik · 4d</div>
+        <div class="breath-step-chip" id="breathChipHold">2. Tahan · 4d</div>
+        <div class="breath-step-chip" id="breathChipExhale">3. Buang · 4d</div>
+      </div>
+
+      <div class="breath-stage">
+        <div class="breath-ring-outer">
+          <div class="breath-circle" id="breathCircle">
+            <div class="breath-count" id="breathCount">4</div>
+            <div class="breath-phase-inner" id="breathPhaseInner">Siap</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="breath-guide" id="breathGuideText">Rileksin bahu kamu dulu ya 🤍</div>
+      <div class="breath-cycle-info" id="breathCycleInfo">Siklus 1 dari 3</div>
+
+      <div class="breath-actions">
+        <button type="button" class="btn-primary" id="breathToggleBtn">⏸️ Jeda</button>
+        <button type="button" class="btn-ghost" id="breathRestartBtn">↺ Ulangi</button>
+        <button type="button" class="btn-ghost" data-close="breathModal">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container Toast Notifikasi -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       JAVASCRIPT — LOGIKA LENGKAP CURHATYUK
+       ===================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. KONFIGURASI UTAMA (MUDAH DIEDIT)
+         ------------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        POSTS: 'curhatyuk_posts_v1',
+        MY_REACTS: 'curhatyuk_my_reacts_v1',
+        REPORTED: 'curhatyuk_reported_v1',
+        THEME: 'curhatyuk_theme_v1',
+        AI_CHAT: 'curhatyuk_ai_chat_v1',
+        AI_MOOD: 'curhatyuk_ai_mood_v1'
+      };
+
+      const MAX_CHAR = 500;
+      const MAX_COMMENT_CHAR = 250;
+
+      // Daftar Kategori Curhat
+      const CATEGORIES = [
+        { id: 'Cinta',    label: 'Cinta',    emoji: '💗' },
+        { id: 'Kuliah',   label: 'Kuliah',   emoji: '📚' },
+        { id: 'Keluarga', label: 'Keluarga', emoji: '🏡' },
+        { id: 'Teman',    label: 'Teman',    emoji: '🫶' },
+        { id: 'Galau',    label: 'Galau',    emoji: '🌧️' },
+        { id: 'Random',   label: 'Random',   emoji: '✨' }
+      ];
+
+      // Daftar Mood
+      const MOODS = [
+        { id: 'Senang', emoji: '😊', label: 'Senang' },
+        { id: 'Sedih',  emoji: '😢', label: 'Sedih' },
+        { id: 'Marah',  emoji: '😠', label: 'Marah' },
+        { id: 'Galau',  emoji: '🥺', label: 'Galau' },
+        { id: 'Lega',   emoji: '😌', label: 'Lega' }
+      ];
+
+      // Daftar Reaksi
+      const REACTIONS = [
+        { key: 'suka',   emoji: '❤️', label: 'Suka' },
+        { key: 'sedih',  emoji: '😭', label: 'Sedih' },
+        { key: 'relate', emoji: '🔥', label: 'Relate' },
+        { key: 'peluk',  emoji: '🫂', label: 'Peluk' }
+      ];
+
+      // Identitas Anonim Acak (Hewan + Emoji + Warna Pastel Avatar)
+      const ANON_IDENTITIES = [
+        { name: 'Anonim Kelinci', emoji: '🐰', bg: '#fce7f3' },
+        { name: 'Anonim Kucing',  emoji: '🐱', bg: '#f3e8ff' },
+        { name: 'Anonim Beruang', emoji: '🐻', bg: '#fef3c7' },
+        { name: 'Anonim Panda',   emoji: '🐼', bg: '#e2e8f0' },
+        { name: 'Anonim Rubah',   emoji: '🦊', bg: '#ffedd5' },
+        { name: 'Anonim Koala',   emoji: '🐨', bg: '#e0f2fe' },
+        { name: 'Anonim Hamster', emoji: '🐹', bg: '#fde68a' },
+        { name: 'Anonim Penguin', emoji: '🐧', bg: '#dbeafe' },
+        { name: 'Anonim Kupu',    emoji: '🦋', bg: '#fae8ff' },
+        { name: 'Anonim Katak',   emoji: '🐸', bg: '#dcfce7' },
+        { name: 'Anonim Burung',  emoji: '🐥', bg: '#fef9c3' },
+        { name: 'Anonim Rusa',    emoji: '🦌', bg: '#ffe4e6' }
+      ];
+
+      // Daftar Kata Kasar untuk Sensor Otomatis (diganti ***)
+      const BAD_WORDS = [
+        'anjing', 'anjir', 'anjg', 'babi', 'bangsat', 'bgst', 'bajingan',
+        'kontol', 'kntl', 'memek', 'mmk', 'ngentot', 'pantek', 'pukimak',
+        'tolol', 'goblok', 'gblk', 'bego', 'idiot', 'kampret', 'brengsek',
+        'sialan', 'keparat', 'jancok', 'jancuk', 'cok', 'asu', 'tai',
+        'taik', 'setan', 'iblis', 'lonte', 'pelacur', 'pecun', 'bencong',
+        'fuck', 'shit', 'bitch', 'asshole', 'bastard', 'damn'
+      ];
+
+      // 8 Contoh Curhatan Dummy agar feed langsung hidup saat pertama dibuka
+      function createDummyPosts() {
+        const now = Date.now();
+        const min = 60 * 1000;
+        const hr  = 60 * min;
+
+        return [
+          {
+            id: 'curhat-101',
+            author: 'Anonim Kelinci',
+            avatar: '🐰',
+            avatarBg: '#fce7f3',
+            category: 'Cinta',
+            mood: 'Galau',
+            text: 'Lucu ya, kita masih saling simpan foto berdua di galeri, masih sering lewat FYP hal-hal yang ngingetin satu sama lain, tapi pura-pura jadi orang asing cuma karena sama-sama gengsi buat chat duluan. 🥺',
+            createdAt: now - 5 * min,
+            reactions: { suka: 42, sedih: 19, relate: 68, peluk: 54 },
+            comments: [
+              {
+                id: 'c-1',
+                author: 'Anonim Kucing',
+                avatar: '🐱',
+                avatarBg: '#f3e8ff',
+                text: 'Relate banget ya ampun 😭 kadang yang paling berat bukan lupa, tapi nahan diri buat nggak nyapa.',
+                createdAt: now - 3 * min
+              },
+              {
+                id: 'c-2',
+                author: 'Anonim Penguin',
+                avatar: '🐧',
+                avatarBg: '#dbeafe',
+                text: 'Peluk jauh buat kamu 🫂 semoga hatinya segera nemu kejelasan ya.',
+                createdAt: now - 1 * min
+              }
+            ]
+          },
+          {
+            id: 'curhat-102',
+            author: 'Anonim Panda',
+            avatar: '🐼',
+            avatarBg: '#e2e8f0',
+            category: 'Kuliah',
+            mood: 'Lega',
+            text: 'Akhirnya revisi bab 3 yang bikin begadang seminggu penuh di-ACC dosen juga hari ini!! Rasanya pengen teriak di tengah lapangan terus tidur 14 jam tanpa alarm. Buat pejuang skripsi lain, semangat yaa, pelan-pelan pasti selesai! ✨📚',
+            createdAt: now - 28 * min,
+            reactions: { suka: 87, sedih: 2, relate: 53, peluk: 39 },
+            comments: [
+              {
+                id: 'c-3',
+                author: 'Anonim Burung',
+                avatar: '🐥',
+                avatarBg: '#fef9c3',
+                text: 'SELAMATTTT! Aku nungguin giliran ACC bab 2 nih, pinjem aura hokinya dong 😂',
+                createdAt: now - 15 * min
+              }
+            ]
+          },
+          {
+            id: 'curhat-103',
+            author: 'Anonim Rubah',
+            avatar: '🦊',
+            avatarBg: '#ffedd5',
+            category: 'Keluarga',
+            mood: 'Sedih',
+            text: 'Tadi sore di ruang tamu lagi ngobrol santai, terus tiba-tiba dibandingin lagi sama anak tetangga yang sudah kerja di perusahaan besar. Aku cuma bisa senyum sambil bilang "doain aja ya". Padahal di kamar nangis sejadi-jadinya karena aku juga lagi berusaha semampuku. 🤍',
+            createdAt: now - 52 * min,
+            reactions: { suka: 31, sedih: 47, relate: 92, peluk: 108 },
+            comments: [
+              {
+                id: 'c-4',
+                author: 'Anonim Beruang',
+                avatar: '🐻',
+                avatarBg: '#fef3c7',
+                text: 'Timeline setiap orang beda-beda kok. Kamu nggak telat, dan usaha kamu tetap berharga. Peluk erat! 🫂',
+                createdAt: now - 35 * min
+              }
+            ]
+          },
+          {
+            id: 'curhat-104',
+            author: 'Anonim Kucing',
+            avatar: '🐱',
+            avatarBg: '#f3e8ff',
+            category: 'Teman',
+            mood: 'Marah',
+            text: 'Capek banget punya teman yang cuma datang pas lagi butuh doang. Giliran aku cerita masalah sendiri, balasnya cuma "sabar ya" terus langsung bahas dirinya lagi. Persahabatan tuh harusnya dua arah nggak sih?',
+            createdAt: now - 2 * hr,
+            reactions: { suka: 29, sedih: 12, relate: 76, peluk: 41 },
+            comments: []
+          },
+          {
+            id: 'curhat-105',
+            author: 'Anonim Kupu',
+            avatar: '🦋',
+            avatarBg: '#fae8ff',
+            category: 'Random',
+            mood: 'Senang',
+            text: 'Hal random yang bikin hari ini manis banget: tadi pas antre kopi, kasirnya nyapa ramah dan nulis "semoga harimu ringan ya :)" di cup-ku. Nggak seberapa sih, tapi langsung bikin mood yang tadinya jelek balik jadi 100%.',
+            createdAt: now - 3 * hr,
+            reactions: { suka: 112, sedih: 0, relate: 38, peluk: 27 },
+            comments: [
+              {
+                id: 'c-5',
+                author: 'Anonim Koala',
+                avatar: '🐨',
+                avatarBg: '#e0f2fe',
+                text: 'Kebaikan kecil emang efeknya luar biasa banget ya 💗',
+                createdAt: now - 2 * hr
+              }
+            ]
+          },
+          {
+            id: 'curhat-106',
+            author: 'Anonim Koala',
+            avatar: '🐨',
+            avatarBg: '#e0f2fe',
+            category: 'Galau',
+            mood: 'Galau',
+            text: 'Ada yang ngerasa nggak sih, makin dewasa tuh circle makin kecil, malam minggu lebih sering di kamar sambil dengerin lagu galau, dan bingung sebenernya aku lagi capek fisik atau capek mikirin masa depan sendiri?',
+            createdAt: now - 5 * hr,
+            reactions: { suka: 64, sedih: 28, relate: 115, peluk: 73 },
+            comments: []
+          },
+          {
+            id: 'curhat-107',
+            author: 'Anonim Hamster',
+            avatar: '🐹',
+            avatarBg: '#fde68a',
+            category: 'Kuliah',
+            mood: 'Senang',
+            text: 'Hari ini akhirnya berani presentasi di depan kelas tanpa gemeteran berlebihan! Dulu bahkan nyebut nama waktu absen aja jantungku deg-degan. Bangga banget sama versi diriku hari ini. Little win tetap win! 🎉',
+            createdAt: now - 7 * hr,
+            reactions: { suka: 74, sedih: 1, relate: 49, peluk: 33 },
+            comments: []
+          },
+          {
+            id: 'curhat-108',
+            author: 'Anonim Rusa',
+            avatar: '🦌',
+            avatarBg: '#ffe4e6',
+            category: 'Random',
+            mood: 'Lega',
+            text: 'Baru sadar ternyata bilang "nggak bisa" atau nolak ajakan saat energi lagi habis itu bukan jahat, tapi bentuk sayang sama diri sendiri. Hari ini aku istirahat penuh tanpa rasa bersalah. Semoga kamu juga bisa begitu ya 🌙',
+            createdAt: now - 27 * hr,
+            reactions: { suka: 95, sedih: 4, relate: 81, peluk: 62 },
+            comments: []
+          }
+        ];
+      }
+
+      /* -------------------------------------------------------------------
+         2. STATE APLIKASI
+         ------------------------------------------------------------------- */
+      let state = {
+        posts: [],
+        myReacts: {},     // { [postId]: { suka: true, peluk: true, ... } }
+        reported: {},     // { [postId]: { reason, hidden: true } }
+        currentPage: 'feed',
+        selectedCategory: 'Semua',
+        sortBy: 'terbaru',
+        searchQuery: '',
+        openComments: new Set(),
+        // State form modal
+        draftCategory: 'Cinta',
+        draftMood: 'Galau',
+        draftAnon: pickRandomAnon(),
+        reportingPostId: null,
+        highlightPostId: null,
+        justPostedId: null,
+        // State AI Temen Curhat
+        aiMessages: [],
+        aiMood: null,
+        aiTyping: false
+      };
+
+      /* -------------------------------------------------------------------
+         3. STORAGE HELPERS (AMAN DARI ERROR PRIVATE MODE)
+         ------------------------------------------------------------------- */
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Abaikan jika browser membatasi LocalStorage
+        }
+      }
+
+      function initData() {
+        const savedPosts = loadStorage(STORAGE_KEYS.POSTS, null);
+        if (Array.isArray(savedPosts) && savedPosts.length > 0) {
+          state.posts = savedPosts;
+        } else {
+          state.posts = createDummyPosts();
+          saveStorage(STORAGE_KEYS.POSTS, state.posts);
+        }
+
+        state.myReacts = loadStorage(STORAGE_KEYS.MY_REACTS, {});
+        state.reported = loadStorage(STORAGE_KEYS.REPORTED, {});
+
+        const savedTheme = loadStorage(STORAGE_KEYS.THEME, 'light');
+        applyTheme(savedTheme);
+
+        // Load riwayat chat AI Temen Curhat
+        const savedChat = loadStorage(STORAGE_KEYS.AI_CHAT, null);
+        if (Array.isArray(savedChat) && savedChat.length > 0) {
+          state.aiMessages = savedChat;
+        } else {
+          state.aiMessages = [createAiWelcomeMessage()];
+          saveStorage(STORAGE_KEYS.AI_CHAT, state.aiMessages);
+        }
+        state.aiMood = loadStorage(STORAGE_KEYS.AI_MOOD, null);
+      }
+
+      /* -------------------------------------------------------------------
+         4. UTILITAS (SANITASI, SENSOR KATA, WAKTU RELATIF)
+         ------------------------------------------------------------------- */
+      function escapeHtml(str) {
+        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(str).replace(/[&<>"']/g, ch => map[ch]);
+      }
+
+      // Filter kata kasar otomatis → ganti dengan ***
+      function censorBadWords(text) {
+        let result = String(text);
+        let censoredCount = 0;
+
+        BAD_WORDS.forEach(word => {
+          const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`\\b${escaped}\\b`, 'gi');
+          result = result.replace(regex, () => {
+            censoredCount++;
+            return '***';
+          });
+        });
+
+        return { text: result, censoredCount };
+      }
+
+      function pickRandomAnon() {
+        return ANON_IDENTITIES[Math.floor(Math.random() * ANON_IDENTITIES.length)];
+      }
+
+      // Format waktu posting relatif Bahasa Indonesia
+      function formatTimeAgo(timestamp) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+        if (diffSec < 45) return 'Baru saja';
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `${diffMin} menit lalu`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `${diffHr} jam lalu`;
+        const diffDay = Math.floor(diffHr / 24);
+        if (diffDay < 30) return `${diffDay} hari lalu`;
+        return new Date(timestamp).toLocaleDateString('id-ID', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
+      }
+
+      function isToday(timestamp) {
+        const d = new Date(timestamp);
+        const now = new Date();
+        return d.getFullYear() === now.getFullYear()
+          && d.getMonth() === now.getMonth()
+          && d.getDate() === now.getDate();
+      }
+
+      function getCategoryObj(id) {
+        return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+      }
+
+      function getMoodObj(id) {
+        return MOODS.find(m => m.id === id) || MOODS[0];
+      }
+
+      function getTotalReactions(post) {
+        const r = post.reactions || {};
+        return (r.suka || 0) + (r.sedih || 0) + (r.relate || 0) + (r.peluk || 0);
+      }
+
+      function getPopularityScore(post) {
+        return getTotalReactions(post) + (post.comments ? post.comments.length * 2 : 0);
+      }
+
+      /* -------------------------------------------------------------------
+         5. TEMA DARK / LIGHT MODE
+         ------------------------------------------------------------------- */
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        const toggleBtn = document.getElementById('themeToggle');
+        if (toggleBtn) toggleBtn.textContent = isDark ? '☀️' : '🌙';
+        saveStorage(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+        showToast(current === 'dark' ? 'Mode Terang aktif ☀️' : 'Mode Gelap aktif 🌙');
+      }
+
+      /* -------------------------------------------------------------------
+         6. TOAST & ANIMASI EMOJI MELAYANG
+         ------------------------------------------------------------------- */
+      function showToast(message) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = message;
+        wrap.appendChild(el);
+
+        setTimeout(() => {
+          el.classList.add('fade-out');
+          setTimeout(() => el.remove(), 260);
+        }, 2400);
+      }
+
+      function spawnFloatingEmoji(emoji, anchorEl) {
+        if (!anchorEl) return;
+        const rect = anchorEl.getBoundingClientRect();
+        const span = document.createElement('span');
+        span.className = 'float-emoji';
+        span.textContent = emoji;
+        span.style.left = `${rect.left + rect.width / 2}px`;
+        span.style.top = `${rect.top}px`;
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 920);
+      }
+
+      /* -------------------------------------------------------------------
+         7. RENDER STATISTIK & FILTER KATEGORI
+         ------------------------------------------------------------------- */
+      function renderStats(animateTarget) {
+        const todayCount = state.posts.filter(p => isToday(p.createdAt)).length;
+        const totalHugs = state.posts.reduce((sum, p) => sum + ((p.reactions && p.reactions.peluk) || 0), 0);
+
+        const elToday = document.getElementById('statToday');
+        const elHugs = document.getElementById('statHugs');
+        elToday.textContent = todayCount.toLocaleString('id-ID');
+        elHugs.textContent = totalHugs.toLocaleString('id-ID');
+
+        if (animateTarget === 'today') {
+          elToday.classList.remove('bump');
+          void elToday.offsetWidth;
+          elToday.classList.add('bump');
+        } else if (animateTarget === 'hugs') {
+          elHugs.classList.remove('bump');
+          void elHugs.offsetWidth;
+          elHugs.classList.add('bump');
+        }
+      }
+
+      function renderCategoryBar() {
+        const bar = document.getElementById('categoryFilterBar');
+        const items = [{ id: 'Semua', label: 'Semua', emoji: '🌈' }, ...CATEGORIES];
+
+        bar.innerHTML = items.map(cat => `
+          <button
+            class="cat-pill ${state.selectedCategory === cat.id ? 'active' : ''}"
+            data-cat="${cat.id}"
+            role="tab"
+            aria-selected="${state.selectedCategory === cat.id}"
+          >
+            <span>${cat.emoji}</span>
+            <span>${cat.label}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderModalChoices() {
+        const catContainer = document.getElementById('modalCategoryChoices');
+        catContainer.innerHTML = CATEGORIES.map(cat => `
+          <button
+            type="button"
+            class="chip-choice ${state.draftCategory === cat.id ? 'selected' : ''}"
+            data-draft-cat="${cat.id}"
+          >
+            ${cat.emoji} ${cat.label}
+          </button>
+        `).join('');
+
+        const moodContainer = document.getElementById('modalMoodChoices');
+        moodContainer.innerHTML = MOODS.map(m => `
+          <button
+            type="button"
+            class="mood-choice ${state.draftMood === m.id ? 'selected' : ''}"
+            data-draft-mood="${m.id}"
+          >
+            <span class="emoji">${m.emoji}</span>
+            <span class="label">${m.label}</span>
+          </button>
+        `).join('');
+
+        document.getElementById('previewAvatar').textContent = state.draftAnon.emoji;
+        document.getElementById('previewName').textContent = state.draftAnon.name;
+      }
+
+      /* -------------------------------------------------------------------
+         8. RENDER KARTU CURHATAN
+         ------------------------------------------------------------------- */
+      function buildCurhatCardHTML(post, options = {}) {
+        const cat = getCategoryObj(post.category);
+        const mood = getMoodObj(post.mood);
+        const myPostReacts = state.myReacts[post.id] || {};
+        const reportInfo = state.reported[post.id];
+        const isHidden = reportInfo && reportInfo.hidden;
+        const commentsOpen = state.openComments.has(post.id);
+        const commentList = post.comments || [];
+
+        const highlightCls = state.highlightPostId === post.id ? 'highlighted' : '';
+        const newCls = state.justPostedId === post.id ? 'new-post' : '';
+
+        let rankHtml = '';
+        if (options.rank) {
+          const rankClass = options.rank <= 3 ? `top-${options.rank}` : '';
+          const medal = options.rank === 1 ? '👑' : options.rank === 2 ? '🥈' : options.rank === 3 ? '🥉' : '🔥';
+          rankHtml = `
+            <div class="rank-ribbon ${rankClass}">
+              <span>${medal}</span>
+              <span>#${options.rank} Terpopuler · ${getPopularityScore(post)} poin</span>
+            </div>
+          `;
+        }
+
+        const reactionsHtml = REACTIONS.map(r => {
+          const active = !!myPostReacts[r.key];
+          const count = (post.reactions && post.reactions[r.key]) || 0;
+          return `
+            <button
+              type="button"
+              class="react-btn ${active ? 'active' : ''}"
+              data-action="react"
+              data-id="${post.id}"
+              data-react="${r.key}"
+              aria-pressed="${active}"
+              title="Beri reaksi ${r.label}"
+            >
+              <span>${r.emoji}</span>
+              <span>${r.label}</span>
+              <span class="react-count">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        const commentsHtml = commentList.length === 0
+          ? `<div class="comment-empty">Belum ada komentar. Jadilah yang pertama menguatkan 🤍</div>`
+          : commentList.map(c => `
+              <div class="comment-item">
+                <div class="comment-avatar" style="background: ${c.avatarBg || '#f3e8ff'}">${escapeHtml(c.avatar || '🐰')}</div>
+                <div class="comment-content">
+                  <div class="comment-meta">
+                    <span class="comment-author">${escapeHtml(c.author)}</span>
+                    <span class="comment-time">${formatTimeAgo(c.createdAt)}</span>
+                  </div>
+                  <div class="comment-text">${escapeHtml(c.text)}</div>
+                </div>
+              </div>
+            `).join('');
+
+        return `
+          <article class="curhat-card ${highlightCls} ${newCls}" id="${options.prefix || ''}${post.id}" data-post-id="${post.id}">
+            ${rankHtml}
+
+            <div class="card-header">
+              <div class="author-wrap">
+                <div class="avatar" style="background: ${post.avatarBg || '#fce7f3'}">
+                  ${escapeHtml(post.avatar || '🐰')}
+                </div>
+                <div class="author-meta">
+                  <div class="author-name">${escapeHtml(post.author)}</div>
+                  <time class="post-time" data-timestamp="${post.createdAt}">${formatTimeAgo(post.createdAt)}</time>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-report-top"
+                data-action="report"
+                data-id="${post.id}"
+                title="Laporkan curhatan ini"
+                aria-label="Laporkan curhatan"
+              >🚩</button>
+            </div>
+
+            <div class="card-badges">
+              <span class="badge badge-cat-${escapeHtml(cat.id)}">${cat.emoji} ${escapeHtml(cat.label)}</span>
+              <span class="badge badge-mood">${mood.emoji} ${escapeHtml(mood.label)}</span>
+            </div>
+
+            ${isHidden ? `
+              <div class="reported-banner">
+                <span>⚠️ Curhatan ini sudah kamu laporkan (${escapeHtml(reportInfo.reason)}).</span>
+                <button type="button" data-action="unhide" data-id="${post.id}">Tampilkan</button>
+              </div>
+            ` : `
+              <div class="card-body">${escapeHtml(post.text)}</div>
+            `}
+
+            <div class="reactions-row">
+              ${reactionsHtml}
+            </div>
+
+            <div class="card-footer">
+              <div class="footer-left">
+                <button
+                  type="button"
+                  class="action-btn ${commentsOpen ? 'open' : ''}"
+                  data-action="toggle-comments"
+                  data-id="${post.id}"
+                >
+                  💬 Komentar (${commentList.length})
+                </button>
+                <button
+                  type="button"
+                  class="action-btn"
+                  data-action="share"
+                  data-id="${post.id}"
+                >
+                  🔗 Share
+                </button>
+              </div>
+              <button
+                type="button"
+                class="action-btn report"
+                data-action="report"
+                data-id="${post.id}"
+              >
+                Laporkan
+              </button>
+            </div>
+
+            <div class="comments-section ${commentsOpen ? 'open' : ''}" id="comments-${options.prefix || ''}${post.id}">
+              <div class="comment-list">${commentsHtml}</div>
+              <form class="comment-form" data-comment-form="${post.id}">
+                <div class="comment-input-wrap">
+                  <textarea
+                    rows="1"
+                    class="comment-input"
+                    maxlength="${MAX_COMMENT_CHAR}"
+                    placeholder="Tulis komentar hangat secara anonim..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn-comment-send">Kirim</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }
+
+      /* -------------------------------------------------------------------
+         9. RENDER FEED & HALAMAN TRENDING
+         ------------------------------------------------------------------- */
+      function getFilteredFeedPosts() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = state.posts.filter(post => {
+          const matchCat = state.selectedCategory === 'Semua' || post.category === state.selectedCategory;
+          if (!matchCat) return false;
+          if (!q) return true;
+          return (
+            post.text.toLowerCase().includes(q) ||
+            post.author.toLowerCase().includes(q) ||
+            post.category.toLowerCase().includes(q) ||
+            post.mood.toLowerCase().includes(q)
+          );
+        });
+
+        return filtered.sort((a, b) => {
+          if (state.sortBy === 'terpopuler') {
+            return getPopularityScore(b) - getPopularityScore(a);
+          }
+          return b.createdAt - a.createdAt;
+        });
+      }
+
+      function renderFeed() {
+        const list = document.getElementById('feedList');
+        const posts = getFilteredFeedPosts();
+
+        if (posts.length === 0) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <span class="empty-emoji">🌸</span>
+              <h3 class="empty-title">Belum ada curhatan yang cocok</h3>
+              <p class="empty-desc">Coba ganti kata kunci pencarian atau pilih kategori lain, atau mulai curhat pertamamu!</p>
+              <button type="button" class="btn-primary" id="emptyResetFilter">Lihat Semua Curhatan</button>
+            </div>
+          `;
+          const btn = document.getElementById('emptyResetFilter');
+          if (btn) {
+            btn.addEventListener('click', () => {
+              state.selectedCategory = 'Semua';
+              state.searchQuery = '';
+              document.getElementById('searchInput').value = '';
+              document.getElementById('searchClear').classList.remove('show');
+              renderCategoryBar();
+              renderFeed();
+            });
+          }
+          return;
+        }
+
+        list.innerHTML = posts.map(p => buildCurhatCardHTML(p, { prefix: '' })).join('');
+      }
+
+      function renderTrending() {
+        const list = document.getElementById('trendingList');
+        const sorted = [...state.posts].sort((a, b) => getPopularityScore(b) - getPopularityScore(a));
+
+        // Hitung ringkasan trending
+        const totalInteract = state.posts.reduce((sum, p) => sum + getTotalReactions(p) + (p.comments ? p.comments.length : 0), 0);
+        const catCounts = {};
+        state.posts.forEach(p => {
+          catCounts[p.category] = (catCounts[p.category] || 0) + getPopularityScore(p);
+        });
+        let topCat = '-';
+        let topVal = -1;
+        Object.entries(catCounts).forEach(([cat, val]) => {
+          if (val > topVal) { topVal = val; topCat = cat; }
+        });
+
+        document.getElementById('trendTotalInteract').textContent = totalInteract.toLocaleString('id-ID');
+        document.getElementById('trendTopCategory').textContent = topCat !== '-'
+          ? `${getCategoryObj(topCat).emoji} ${topCat}`
+          : '-';
+
+        list.innerHTML = sorted.map((p, idx) =>
+          buildCurhatCardHTML(p, { rank: idx + 1, prefix: 'trend-' })
+        ).join('');
+      }
+
+      function renderAll(statAnim) {
+        renderStats(statAnim);
+        renderCategoryBar();
+        renderFeed();
+        if (state.currentPage === 'trending') renderTrending();
+      }
+
+      /* -------------------------------------------------------------------
+         10. NAVIGASI HALAMAN (SPA)
+         ------------------------------------------------------------------- */
+      function switchPage(pageName) {
+        state.currentPage = pageName;
+
+        document.querySelectorAll('.page-view').forEach(el => {
+          el.classList.toggle('active', el.id === `page-${pageName}`);
+        });
+
+        document.querySelectorAll('[data-page]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.page === pageName);
+        });
+
+        if (pageName === 'trending') renderTrending();
+        if (pageName === 'feed') renderFeed();
+        if (pageName === 'ai') {
+          renderAiMoodPills();
+          renderAiMessages();
+          scrollAiToBottom(false);
+          if (window.innerWidth >= 768) {
+            setTimeout(() => document.getElementById('aiChatInput')?.focus(), 180);
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* -------------------------------------------------------------------
+         11. MODAL HANDLERS (TULIS CURHAT & LAPORKAN)
+         ------------------------------------------------------------------- */
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (id === 'breathModal') stopBreathingExercise();
+      }
+
+      function openWriteModal() {
+        state.draftAnon = pickRandomAnon();
+        document.getElementById('formError').classList.remove('show');
+        renderModalChoices();
+        openModal('writeModal');
+        setTimeout(() => document.getElementById('curhatInput').focus(), 200);
+      }
+
+      function openReportModal(postId) {
+        state.reportingPostId = postId;
+        openModal('reportModal');
+      }
+
+      /* -------------------------------------------------------------------
+         12. AKSI USER (KIRIM, REACT, KOMENTAR, SHARE, LAPOR)
+         ------------------------------------------------------------------- */
+      function handleSubmitCurhat(e) {
+        e.preventDefault();
+        const input = document.getElementById('curhatInput');
+        const errorEl = document.getElementById('formError');
+        const rawText = input.value.trim();
+
+        if (!rawText) {
+          errorEl.textContent = 'Curhatannya masih kosong nih. Tulis sedikit perasaanmu dulu ya 🤍';
+          errorEl.classList.add('show');
+          input.focus();
+          return;
+        }
+        if (rawText.length > MAX_CHAR) {
+          errorEl.textContent = `Maksimal ${MAX_CHAR} karakter ya.`;
+          errorEl.classList.add('show');
+          return;
+        }
+
+        const { text: cleanText, censoredCount } = censorBadWords(rawText);
+
+        const newPost = {
+          id: `curhat-${Date.now()}`,
+          author: state.draftAnon.name,
+          avatar: state.draftAnon.emoji,
+          avatarBg: state.draftAnon.bg,
+          category: state.draftCategory,
+          mood: state.draftMood,
+          text: cleanText,
+          createdAt: Date.now(),
+          reactions: { suka: 0, sedih: 0, relate: 0, peluk: 0 },
+          comments: []
+        };
+
+        // Masukkan paling atas & simpan ke LocalStorage
+        state.posts.unshift(newPost);
+        saveStorage(STORAGE_KEYS.POSTS, state.posts);
+
+        // Reset form & pindah ke feed paling atas
+        input.value = '';
+        updateCharCounter();
+        errorEl.classList.remove('show');
+        state.selectedCategory = 'Semua';
+        state.sortBy = 'terbaru';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchClear').classList.remove('show');
+        document.querySelectorAll('.sort-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.sort === 'terbaru');
+        });
+
+        state.justPostedId = newPost.id;
+        closeModal('writeModal');
+        switchPage('feed');
+        renderAll('today');
+
+        showToast(
+          censoredCount > 0
+            ? 'Curhatan terkirim! Beberapa kata otomatis disensor *** 💌'
+            : 'Curhatanmu berhasil terkirim secara anonim! 💌'
+        );
+
+        setTimeout(() => {
+          state.justPostedId = null;
+        }, 4000);
+      }
+
+      function handleReaction(postId, reactKey, btnEl) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        if (!state.myReacts[postId]) state.myReacts[postId] = {};
+        const alreadyActive = !!state.myReacts[postId][reactKey];
+
+        if (alreadyActive) {
+          delete state.myReacts[postId][reactKey];
+          post.reactions[reactKey] = Math.max(0, (post.reactions[reactKey] || 0) - 1);
+        } else {
+          state.myReacts[postId][reactKey] = true;
+          post.reactions[reactKey] = (post.reactions[reactKey] || 0) + 1;
+          const reactMeta = REACTIONS.find(r => r.key === reactKey);
+          spawnFloatingEmoji(reactMeta ? reactMeta.emoji : '❤️', btnEl);
+        }
+
+        saveStorage(STORAGE_KEYS.POSTS, state.posts);
+        saveStorage(STORAGE_KEYS.MY_REACTS, state.myReacts);
+
+        // Update UI cepat tanpa menghilangkan fokus/posisi scroll
+        renderStats(reactKey === 'peluk' ? 'hugs' : null);
+        if (state.currentPage === 'trending') {
+          renderTrending();
+        } else {
+          // Update langsung tombol react pada kartu aktif di feed agar halus
+          const card = document.querySelector(`#page-feed [data-post-id="${postId}"]`);
+          if (card) {
+            const btn = card.querySelector(`[data-react="${reactKey}"]`);
+            if (btn) {
+              btn.classList.toggle('active', !alreadyActive);
+              btn.setAttribute('aria-pressed', String(!alreadyActive));
+              const countEl = btn.querySelector('.react-count');
+              if (countEl) countEl.textContent = post.reactions[reactKey];
+            }
+          }
+        }
+      }
+
+      function handleToggleComments(postId) {
+        if (state.openComments.has(postId)) {
+          state.openComments.delete(postId);
+        } else {
+          state.openComments.add(postId);
+        }
+        if (state.currentPage === 'trending') renderTrending();
+        else renderFeed();
+      }
+
+      function handleSubmitComment(postId, formEl) {
+        const textarea = formEl.querySelector('.comment-input');
+        const raw = textarea.value.trim();
+        if (!raw) return;
+
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        const { text: cleanText, censoredCount } = censorBadWords(raw.slice(0, MAX_COMMENT_CHAR));
+        const anon = pickRandomAnon();
+
+        if (!Array.isArray(post.comments)) post.comments = [];
+        post.comments.push({
+          id: `c-${Date.now()}`,
+          author: anon.name,
+          avatar: anon.emoji,
+          avatarBg: anon.bg,
+          text: cleanText,
+          createdAt: Date.now()
+        });
+
+        saveStorage(STORAGE_KEYS.POSTS, state.posts);
+        state.openComments.add(postId);
+
+        if (state.currentPage === 'trending') renderTrending();
+        else renderFeed();
+
+        showToast(
+          censoredCount > 0
+            ? 'Komentar terkirim (kata kasar disensor ***) 💬'
+            : `Komentar terkirim sebagai ${anon.name}! 💬`
+        );
+      }
+
+      async function handleShare(postId) {
+        const shareUrl = `${window.location.href.split('#')[0]}#curhat=${postId}`;
+        let copied = false;
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(shareUrl);
+            copied = true;
+          }
+        } catch {
+          copied = false;
+        }
+
+        // Fallback untuk file:// lokal agar copy tetap jalan
+        if (!copied) {
+          const temp = document.createElement('textarea');
+          temp.value = shareUrl;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.focus();
+          temp.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          }
+          temp.remove();
+        }
+
+        showToast(copied ? 'Link curhatan berhasil disalin! 🔗' : 'Gagal menyalin link, salin manual dari address bar.');
+      }
+
+      function handleSubmitReport(e) {
+        e.preventDefault();
+        if (!state.reportingPostId) return;
+        const checked = e.target.querySelector('input[name="reason"]:checked');
+        const reason = checked ? checked.value : 'Konten tidak pantas';
+
+        state.reported[state.reportingPostId] = { reason, hidden: true, at: Date.now() };
+        saveStorage(STORAGE_KEYS.REPORTED, state.reported);
+
+        closeModal('reportModal');
+        state.reportingPostId = null;
+
+        if (state.currentPage === 'trending') renderTrending();
+        else renderFeed();
+
+        showToast('Terima kasih! Laporan sudah dicatat & curhatan disembunyikan 🚩');
+      }
+
+      function handleUnhide(postId) {
+        if (state.reported[postId]) {
+          state.reported[postId].hidden = false;
+          saveStorage(STORAGE_KEYS.REPORTED, state.reported);
+          if (state.currentPage === 'trending') renderTrending();
+          else renderFeed();
+        }
+      }
+
+      function updateCharCounter() {
+        const input = document.getElementById('curhatInput');
+        const counter = document.getElementById('charCounter');
+        const len = input.value.length;
+        counter.textContent = `${len} / ${MAX_CHAR}`;
+        counter.classList.toggle('warn', len >= 420 && len < MAX_CHAR);
+        counter.classList.toggle('limit', len >= MAX_CHAR);
+      }
+
+      // Cek jika link dibuka dengan hash #curhat=<id>
+      function checkUrlHashHighlight() {
+        const hash = window.location.hash;
+        if (!hash || !hash.startsWith('#curhat=')) return;
+        const targetId = hash.replace('#curhat=', '').trim();
+        const exists = state.posts.some(p => p.id === targetId);
+        if (!exists) return;
+
+        state.highlightPostId = targetId;
+        switchPage('feed');
+        renderFeed();
+
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 180);
+
+        setTimeout(() => {
+          state.highlightPostId = null;
+          const el = document.getElementById(targetId);
+          if (el) el.classList.remove('highlighted');
+        }, 3800);
+      }
+
+      /* -------------------------------------------------------------------
+         12B. AI TEMEN CURHAT (CHAT WHATSAPP, DETEKSI PERASAAN, MOOD, QUOTE)
+         ------------------------------------------------------------------- */
+      const AI_MOOD_GREETINGS = {
+        Sedih: [
+          'Hey, sini peluk jauh dulu yaa 🫂 Aku tau rasanya lagi berat banget pas mood lagi sedih. Kamu nggak harus pura-pura kuat kok di sini. Kalau mau cerita pelan-pelan, aku siap dengerin kamu.',
+          'Aww, lagi sedih ya hari ini? 🥺 Gapapa banget kalau kamu pengen nangis atau diem dulu. Ceritain aja apa yang bikin hati kamu sesak, aku nemenin kok.'
+        ],
+        Senang: [
+          'YEAYY! Ikut seneng banget deh dengernya! 🥰✨ Mood bagus tuh harus dirayain! Ada cerita seru apa nih hari ini? Spillin dong ke aku!',
+          'Aaa vibes-nya lagi cerah banget yaa hari ini! 😊 Ceritain dong hal keren apa yang bikin kamu senyum-senyum, aku siap ikut heboh bareng kamu!'
+        ],
+        Marah: [
+          'Waduh, pasti ada yang bikin emosi banget nih ya hari ini 😤 Tarik napas pelan dulu yuk... Kamu boleh kok lampiasin unek-unek di sini biar lega, habis itu kita tenangin bareng. Kalau mau, coba tombol Napas Dulu di atas yaa.',
+          'Eh sabar dulu yaa, aku ngerti banget rasanya pas udah kesel banget di ubun-ubun 😣 Yuk cerita aja apa yang bikin kamu sebel, di sini aman kok buat ngeluarin semuanya.'
+        ],
+        Capek: [
+          'Ya ampun, pasti kamu udah berusaha keras banget yaa sampai capek gitu 🫂 Istirahat sebentar itu nggak dosa kok. Minum air putih dulu, rebahan bentar, terus kalau mau cerita beban kamu hari ini aku dengerin.',
+          'Pelan-pelan aja yaa, kamu bukan robot yang harus kuat terus 💗 Kalau lagi capek banget, nggak apa-apa banget kok buat pause hari ini. Lagi capek fisik, pikiran, atau dua-duanya nih?'
+        ],
+        Galau: [
+          'Hmm, lagi banyak yang dipikirin ya sampai galau gini? 🥺 Tenang aja, nggak semua pertanyaan harus ketemu jawabannya malam ini kok. Yuk tumpahin isi kepala kamu di sini, biar nggak numpuk sendirian.',
+          'Aduh, perasaan lagi campur aduk yaa? 🌧️ Gapapa banget kalau masih bingung harus gimana. Mau cerita dari yang paling bikin kepikiran dulu nggak?'
+        ]
+      };
+
+      const ENCOURAGING_QUOTES = [
+        'Kamu nggak harus selalu jadi versi terbaik setiap hari. Bertahan dan tetap jalan pelan hari ini aja udah keren banget kok 💗',
+        'Badai segede apa pun pasti ada selesainya. Sekarang mungkin berat, tapi versi kamu yang lebih lega lagi nunggu di depan 🌈',
+        'Jangan lupa bangga sama diri sendiri yaa. Banyak hal berat yang udah kamu lewatin tanpa orang lain tau 🫂',
+        'Istirahat bentar nggak bikin kamu kalah. Baterai HP aja butuh di-charge, apalagi hati dan pikiran kamu ✨',
+        'Timeline tiap orang beda-beda. Kamu nggak telat, kamu cuma lagi tumbuh dengan ritme kamu sendiri 🌸',
+        'Gapapa kalau hari ini cuma bisa kasih 20% energi. Yang penting kamu tetap baik sama diri kamu sendiri 🤍',
+        'Nggak semua orang harus ngerti perjuangan kamu. Cukup kamu tahu bahwa kamu udah berusaha semampunya, itu udah cukup banget!',
+        'Pelan-pelan aja ya. Langkah kecil yang terus jalan tetap bakal bawa kamu sampai tujuan kok 🌷',
+        'Perasaan sedih itu bukan tanda kamu lemah, itu tanda kamu manusia yang punya hati. Peluk hangat buat kamu 🫂',
+        'Hari yang jelek bukan berarti hidup kamu jelek. Besok selalu punya peluang baru buat hal-hal manis datang ✨',
+        'Kamu berhak dapet ketenangan, didengerin, dan dicintai dengan baik — termasuk dari diri kamu sendiri 💕',
+        'Kalaupun sekarang masih terasa gelap, tenang aja, nggak lama lagi juga pagi. Aku di sini temenin kamu 🌙',
+        'Lepasin hal yang di luar kendali kamu yaa. Fokus aja ke satu hal kecil yang bisa bikin hati kamu agak ringan hari ini 🍃',
+        'Sering-sering bilang makasih ke diri sendiri ya, soalnya kamu udah kuat banget sejauh ini 🫶',
+        'Gagal sekali itu cuma belokan, bukan jalan buntu. Kamu masih punya banyak kesempatan keren ke depannya! 🌟',
+        'Kadang hal paling berani yang bisa kamu lakuin adalah tetap bangun, tarik napas, dan coba lagi besok. Kamu hebat 💗',
+        'Jangan bandingin chapter 2 kamu sama chapter 20 orang lain yaa. Cerita kamu juga lagi menuju bagian serunya ✨',
+        'Kalau hari ini berat, boleh kok nggak ngapa-ngapain dulu selain minum air, makan enak, dan tidur nyenyak 🧸'
+      ];
+
+      const AI_REPLIES = {
+        sedihDanCapek: [
+          'Duh, sini peluk jauh dulu yaa 🫂 Rasanya pasti berat banget kalau udah sedih, ditambah capek juga. Gapapa kok kalau hari ini kamu pengen nangis atau berhenti sebentar. Kamu udah berjuang hebat banget sejauh ini, sekarang nggak usah maksa diri dulu yaa. Kalau mau cerita lebih lanjut, aku siap dengerin kamu.',
+          'Pelan-pelan aja yaa, kamu nggak sendirian kok hari ini 💗 Sedih campur capek tuh bikin energi langsung habis banget. Istirahat dulu, minum air hangat, terus tumpahin aja semua yang bikin sesak di sini. Aku bakal nemenin kamu sampai agak lega.',
+          'Ya ampun, pasti berat banget yaa hari ini 🥺 Gapapa kalau kamu ngerasa lelah dan pengen istirahat dari semuanya sebentar. Kamu nggak harus nyelesain semuanya hari ini kok. Tarik napas pelan, atau coba klik Napas Dulu di atas biar bahu kamu lebih rileks yaa.'
+        ],
+        sedih: [
+          'Sini peluk jauh dulu yaa 🫂 Aku ikut sedih dengernya, dan valid banget kok kalau kamu ngerasa gitu. Kamu nggak harus pura-pura baik-baik aja terus. Mau cerita apa yang paling bikin hati kamu nggak enak sekarang?',
+          'Aku di sini kok, kamu nggak sendirian 💗 Sedih itu nggak apa-apa banget dirasain, jangan dipaksa langsung ilang ya. Pelan-pelan aja, kalau kamu mau ngeluarin semua isi hati kamu, ketik aja di sini. Aku dengerin.',
+          'Aww, pasti nggak gampang ya ngelewatin hari kayak gini 🥺 Inget yaa, perasaan kamu berharga dan kamu udah cukup kuat udah mau cerita. Kalau butuh suntikan semangat, coba klik tombol Kata Penyemangat di atas juga ya!',
+          'Tenang yaa, nggak ada yang nge-judge kamu di sini 🤍 Kadang hati emang cuma butuh ruang buat jujur kalau lagi kecewa atau sedih. Aku temenin kamu di sini, yuk pelan-pelan cerita.'
+        ],
+        capek: [
+          'Pasti capek banget ya hari ini 🫂 Kamu udah kerja keras dan nahan banyak hal, wajar banget kalau energi kamu lagi habis. Rebahan dulu yuk, jangan lupa minum air putih. Kamu nggak harus produktif setiap detik kok!',
+          'Pelan-pelan aja yaa, kamu manusia bukan robot 💗 Kalau badan sama pikiran udah kasih sinyal capek, dengerin mereka ya. Rehat sebentar itu bukan malas, itu bentuk sayang sama diri kamu sendiri.',
+          'Aku bangga lho kamu tetep bertahan sampai titik ini walau capek banget ✨ Gimana kalau malam ini kamu kasih hadiah kecil buat diri kamu sendiri? Entah tidur lebih cepet, makan favorit, atau sekadar scroll santai tanpa beban.'
+        ],
+        senang: [
+          'YEAYY! Ikut seneng banget dengernya! 🥰🎉 Kamu keren banget sih, serius! Momen kayak gini harus banget dirayain, minimal kasih apresiasi ke diri kamu sendiri ya. Cerita dong rasanya gimana!',
+          'WAAAH SELAMAT YAAA! ✨🥳 Aku beneran ikut bangga sama kamu! Usaha kamu nggak sia-sia kan akhirnya. Semoga vibe bahagianya nular terus buat hari-hari kamu ke depan yaa!',
+          'Aaa gemes banget dengernya! 😊💗 Seneng banget tau kamu lagi bahagia hari ini. Simpen perasaan hangat ini baik-baik yaa, biar jadi pengingat pas nanti hari lagi agak mendung!'
+        ],
+        marah: [
+          'Wajar banget kok kalau kamu kesel atau marah gitu 😤 Kadang situasi emang nyebelin parah sih. Yuk tarik napas dulu bentar sebelum ambil keputusan apa-apa, biar kamu nggak makin capek hati. Coba klik Napas Dulu di atas yaa, lumayan bantu nurunin tensi.',
+          'Aku ngerti banget sih kenapa kamu bisa sebel segitunya 😣 Boleh banget kok lampiasin unek-unek kamu ke aku di sini biar nggak meledak di tempat lain. Habis agak lega, coba minum air dingin pelan-pelan yaa.',
+          'Duh, emang bikin emosi banget ya kalau udah kayak gitu 😤 Kamu berhak ngerasa marah kok, tapi jangan biarin itu ngerusak ketenangan kamu seharian yaa. Tenangin diri pelan-pelan dulu, abis itu baru pikirin langkah paling enak buat kamu.'
+        ],
+        cintaExtra: [
+          ' Soal urusan perasaan tuh emang nggak pernah gampang sih ya 🥺 Jangan lupa, kamu juga berhak dapet kejelasan dan rasa tenang di hati kamu.',
+          ' Urusan hati emang kadang bikin overthinking nggak berhenti yaa 💗 Pelan-pelan aja, kasih waktu buat diri kamu sendiri dulu.'
+        ],
+        kuliahKerjaExtra: [
+          ' Beban kuliah atau kerjaan emang bisa bikin kepala penat banget, tapi inget kesehatan mental kamu tetep nomor satu yaa ✨',
+          ' Kalau deadline atau tugas lagi numpuk banget, coba cicil dari satu yang paling kecil dulu aja yaa, nggak usah langsung semua.'
+        ],
+        greeting: [
+          'Haii! 👋 Gimana kabar kamu hari ini? Ada yang lagi bikin seneng, bingung, atau pengen diceritain nggak? Santai aja yaa, ngobrol di sini aman kok.',
+          'Haloo kamu! 😊✨ Aku Temen AI kamu di CurhatYuk. Lagi pengen cerita sesuatu atau sekadar butuh temen ngobrol santai nih?'
+        ],
+        thanks: [
+          'Sama-sama banget yaa! 🥰 Kapan pun kamu butuh temen buat cerita atau sekadar didengerin, aku selalu ada di sini kok. Jaga diri baik-baik yaa!',
+          'Ih nggak usah sungkan gituu 💗 Seneng banget bisa nemenin kamu hari ini. Jangan lupa istirahat yang cukup dan minum air putih yaa!'
+        ],
+        short: [
+          'Iyaa, aku dengerin kok 🤍 Kalau mau dilanjutin ceritanya, santai aja yaa, nggak usah buru-buru.',
+          'Okeey, pelan-pelan aja yaa 😊 Ada hal lain yang lagi bikin kamu kepikiran hari ini?'
+        ],
+        default: [
+          'Hmm, aku dengerin kamu kok 🤍 Terus gimana perasaan kamu soal itu sekarang? Ceritain aja pelan-pelan, aku nggak bakal nge-judge.',
+          'Oalah gitu yaa... Makasih udah mau cerita ke aku 😊 Kalau kamu mau tumpahin lebih detail biar agak lega, gas aja ketik di sini yaa.',
+          'Aku nangkep sih yang kamu maksud 💗 Kira-kira hal apa yang paling kamu butuhin sekarang? Didengerin aja, ditemenin, atau butuh saran santai?',
+          'Santai aja di sini yaa, nggak ada jawaban yang salah buat perasaan kamu ✨ Gimana hari kamu secara keseluruhan hari ini?'
+        ],
+        supportUrgent: [
+          'Hey, makasih banget udah berani cerita jujur ke aku 🫂 Aku beneran peduli sama kamu, dan kamu berharga banget. Saat rasanya seberat ini, tolong jangan dipikul sendirian yaa. Coba hubungi orang yang kamu percaya (keluarga/temen dekat) atau layanan konseling gratis 24 jam seperti SEJIWA / Kemenkes di 119 ext 8. Kamu layak banget dapet bantuan dan rasa aman 🤍'
+        ]
+      };
+
+      // Simpan index balasan terakhir agar tidak mengulang kalimat persis sama berturut-turut
+      const lastReplyIdx = {};
+
+      function pickNonRepeat(arr, key) {
+        if (!Array.isArray(arr) || arr.length === 0) return '';
+        if (arr.length === 1) return arr[0];
+        let idx = Math.floor(Math.random() * arr.length);
+        if (idx === lastReplyIdx[key]) {
+          idx = (idx + 1 + Math.floor(Math.random() * (arr.length - 1))) % arr.length;
+        }
+        lastReplyIdx[key] = idx;
+        return arr[idx];
+      }
+
+      function formatClockTime(ts) {
+        return new Date(ts).toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      function createAiWelcomeMessage() {
+        return {
+          id: `ai-${Date.now()}`,
+          sender: 'ai',
+          type: 'text',
+          text: 'Haii! 👋 Aku Temen AI kamu di CurhatYuk. Lagi ngerasa sedih, capek, seneng, atau kesel? Pilih mood di atas atau langsung curhat di bawah yaa, aku siap dengerin tanpa nge-judge kok 💗',
+          createdAt: Date.now()
+        };
+      }
+
+      function hasKeyword(text, words) {
+        return words.some(w => {
+          const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp(`(^|[^a-z])${escaped}([^a-z]|$)`, 'i');
+          if (!re.test(text)) return false;
+          // Cek negasi sederhana tepat sebelum kata kunci (misal: "gak sedih", "nggak marah")
+          const negRe = new RegExp(`(gak|ga|nggak|engga|enggak|tidak|bukan|udah nggak|udah gak|ga lagi)\\s+${escaped}([^a-z]|$)`, 'i');
+          return !negRe.test(text);
+        });
+      }
+
+      function detectEmotionAndReply(rawText) {
+        const lower = rawText.toLowerCase().trim();
+
+        // 1. Deteksi kondisi darurat / butuh dukungan profesional dengan lembut
+        const urgentWords = ['bunuh diri', 'pengen mati', 'ingin mati', 'mau mati', 'akhiri hidup', 'nyakitin diri', 'menyakiti diri', 'self harm', 'self-harm'];
+        if (urgentWords.some(w => lower.includes(w))) {
+          return pickNonRepeat(AI_REPLIES.supportUrgent, 'urgent');
+        }
+
+        // 2. Deteksi kata kunci perasaan utama
+        const sadWords = ['sedih', 'nangis', 'menangis', 'galau', 'kecewa', 'sendiri', 'sendirian', 'sepi', 'kesepian', 'hampa', 'kosong', 'putus', 'ditinggal', 'patah hati', 'down', 'drop', 'sakit hati', 'stres', 'stress', 'cemas', 'overthinking', 'ovt', 'murung', 'lesu', 'gagal', 'ditolak', 'insecure', 'hancur', 'berat banget', 'terpuruk', 'nyerah', 'nggak kuat', 'gak kuat', 'ga kuat'];
+        const tiredWords = ['capek', 'cape', 'capee', 'lelah', 'burnout', 'pegel', 'ngantuk', 'tumbang', 'kehabisan energi', 'malas banget', 'males banget', 'penat'];
+        const happyWords = ['senang', 'seneng', 'bahagia', 'berhasil', 'lulus', 'menang', 'happy', 'hepi', 'seru', 'asik', 'asyik', 'bangga', 'lega', 'diterima', 'keterima', 'acc', 'lolos', 'juara', 'yeay', 'yey', 'alhamdulillah', 'syukur', 'bersyukur', 'mantap', 'keren', 'sukses', 'jadian', 'gajian', 'dinotice', 'di-notice', 'wisuda'];
+        const angryWords = ['marah', 'kesal', 'kesel', 'sebel', 'emosi', 'jengkel', 'benci', 'muak', 'nyebelin', 'ngeselin', 'dongkol', 'gondok', 'geram', 'badmood', 'bad mood', 'bete', 'bt', 'bohong', 'khianat', 'dikhianati', 'ghosting', 'php', 'nyolot', 'sombong'];
+
+        const loveWords = ['doi', 'mantan', 'pacar', 'gebetan', 'pdkt', 'crush', 'kangen', 'rindu', 'cinta', 'sayang', 'hubungan'];
+        const workStudyWords = ['skripsi', 'dosen', 'kuliah', 'tugas', 'ujian', 'revisi', 'nilai', 'kerja', 'kantor', 'bos', 'deadline', 'sidang', 'sekolah', 'pr'];
+
+        const isSad = hasKeyword(lower, sadWords);
+        const isTired = hasKeyword(lower, tiredWords);
+        const isHappy = hasKeyword(lower, happyWords);
+        const isAngry = hasKeyword(lower, angryWords);
+        const isLove = hasKeyword(lower, loveWords);
+        const isWorkStudy = hasKeyword(lower, workStudyWords);
+
+        let reply = '';
+        if (isSad && isTired) {
+          reply = pickNonRepeat(AI_REPLIES.sedihDanCapek, 'sedihCapek');
+        } else if (isSad) {
+          reply = pickNonRepeat(AI_REPLIES.sedih, 'sedih');
+        } else if (isTired) {
+          reply = pickNonRepeat(AI_REPLIES.capek, 'capek');
+        } else if (isAngry) {
+          reply = pickNonRepeat(AI_REPLIES.marah, 'marah');
+        } else if (isHappy) {
+          reply = pickNonRepeat(AI_REPLIES.senang, 'senang');
+        } else if (hasKeyword(lower, ['makasih', 'terima kasih', 'thanks', 'tq', 'tengkyu', 'makasi'])) {
+          reply = pickNonRepeat(AI_REPLIES.thanks, 'thanks');
+        } else if (hasKeyword(lower, ['hai', 'halo', 'hello', 'hi', 'hey', 'pagi', 'siang', 'sore', 'malam', 'assalamualaikum', 'p']) && lower.split(/\s+/).length <= 4) {
+          reply = pickNonRepeat(AI_REPLIES.greeting, 'greeting');
+        } else if (lower.split(/\s+/).length <= 2 && hasKeyword(lower, ['iya', 'iyaa', 'iyap', 'hmm', 'hm', 'oke', 'ok', 'sip', 'huum', 'gitu', 'yauda', 'yaudah'])) {
+          reply = pickNonRepeat(AI_REPLIES.short, 'short');
+        } else {
+          reply = pickNonRepeat(AI_REPLIES.default, 'default');
+        }
+
+        // Tambahan konteks tipis biar makin nyambung & nggak kayak robot
+        if ((isSad || isTired || isAngry) && isLove && Math.random() < 0.75) {
+          reply += pickNonRepeat(AI_REPLIES.cintaExtra, 'cintaExtra');
+        } else if ((isSad || isTired || isAngry) && isWorkStudy && Math.random() < 0.75) {
+          reply += pickNonRepeat(AI_REPLIES.kuliahKerjaExtra, 'workExtra');
+        }
+
+        return reply;
+      }
+
+      function renderAiMoodPills() {
+        document.querySelectorAll('[data-ai-mood]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.aiMood === state.aiMood);
+        });
+      }
+
+      function renderAiMessages() {
+        const container = document.getElementById('aiChatMessages');
+        if (!container) return;
+
+        const bubblesHtml = state.aiMessages.map(msg => {
+          const timeStr = formatClockTime(msg.createdAt);
+          if (msg.sender === 'user') {
+            return `
+              <div class="chat-row user">
+                <div class="chat-bubble user">
+                  <div>${escapeHtml(msg.text)}</div>
+                  <div class="chat-meta">
+                    <span>${timeStr}</span>
+                    <span class="chat-ticks" aria-hidden="true">✓✓</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (msg.type === 'quote') {
+            return `
+              <div class="chat-row ai">
+                <div class="chat-mini-avatar" aria-hidden="true">🧸</div>
+                <div class="chat-bubble ai quote-card">
+                  <div class="quote-tag">✨ Kata Penyemangat</div>
+                  <div class="quote-text">${escapeHtml(msg.text)}</div>
+                  <button type="button" class="quote-again-btn" data-ai-action="more-quote">↻ Acak lagi</button>
+                  <div class="chat-meta"><span>${timeStr}</span></div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="chat-row ai">
+              <div class="chat-mini-avatar" aria-hidden="true">🧸</div>
+              <div class="chat-bubble ai">
+                <div>${escapeHtml(msg.text)}</div>
+                <div class="chat-meta"><span>${timeStr}</span></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const typingHtml = state.aiTyping ? `
+          <div class="chat-row ai" id="aiTypingRow">
+            <div class="chat-mini-avatar" aria-hidden="true">🧸</div>
+            <div class="chat-bubble ai" aria-label="Temen AI sedang mengetik">
+              <div class="typing-dots"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        ` : '';
+
+        container.innerHTML = `<div class="chat-date-chip">Hari ini</div>${bubblesHtml}${typingHtml}`;
+      }
+
+      function scrollAiToBottom(smooth = true) {
+        const container = document.getElementById('aiChatMessages');
+        if (!container) return;
+        requestAnimationFrame(() => {
+          container.scrollTo({
+            top: container.scrollHeight,
+            behavior: smooth ? 'smooth' : 'auto'
+          });
+        });
+      }
+
+      function setAiTyping(isTyping) {
+        state.aiTyping = isTyping;
+        const statusEl = document.getElementById('aiStatusText');
+        if (statusEl) {
+          statusEl.classList.toggle('typing', isTyping);
+          statusEl.innerHTML = isTyping
+            ? '<span>lagi ngetik buat kamu... ✍️</span>'
+            : '<span class="ai-status-dot"></span><span>Online · siap dengerin kamu</span>';
+        }
+        renderAiMessages();
+        scrollAiToBottom(true);
+      }
+
+      function pushAiMessage(msg) {
+        state.aiMessages.push(msg);
+        // Batasi agar riwayat LocalStorage tetap ringan (maks 120 pesan)
+        if (state.aiMessages.length > 120) {
+          state.aiMessages = state.aiMessages.slice(-120);
+        }
+        saveStorage(STORAGE_KEYS.AI_CHAT, state.aiMessages);
+        renderAiMessages();
+        scrollAiToBottom(true);
+      }
+
+      function handleAiSend(e) {
+        e.preventDefault();
+        const input = document.getElementById('aiChatInput');
+        if (!input) return;
+        const raw = input.value.trim();
+        if (!raw || state.aiTyping) return;
+
+        const { text: cleanText } = censorBadWords(raw);
+        input.value = '';
+        input.style.height = 'auto';
+
+        pushAiMessage({
+          id: `u-${Date.now()}`,
+          sender: 'user',
+          type: 'text',
+          text: cleanText,
+          createdAt: Date.now()
+        });
+
+        // Respon AI hangat dengan delay singkat biar terasa natural seperti chat manusia
+        const replyText = detectEmotionAndReply(raw);
+        const delay = 520 + Math.min(raw.length * 10, 580);
+        setAiTyping(true);
+
+        setTimeout(() => {
+          state.aiTyping = false;
+          const statusEl = document.getElementById('aiStatusText');
+          if (statusEl) {
+            statusEl.classList.remove('typing');
+            statusEl.innerHTML = '<span class="ai-status-dot"></span><span>Online · siap dengerin kamu</span>';
+          }
+          pushAiMessage({
+            id: `ai-${Date.now()}`,
+            sender: 'ai',
+            type: 'text',
+            text: replyText,
+            createdAt: Date.now()
+          });
+        }, delay);
+      }
+
+      function handleAiMoodClick(mood) {
+        if (state.aiTyping) return;
+        state.aiMood = mood;
+        saveStorage(STORAGE_KEYS.AI_MOOD, mood);
+        renderAiMoodPills();
+
+        const greetings = AI_MOOD_GREETINGS[mood];
+        if (!greetings) return;
+        const replyText = pickNonRepeat(greetings, `mood_${mood}`);
+
+        setAiTyping(true);
+        setTimeout(() => {
+          state.aiTyping = false;
+          const statusEl = document.getElementById('aiStatusText');
+          if (statusEl) {
+            statusEl.classList.remove('typing');
+            statusEl.innerHTML = '<span class="ai-status-dot"></span><span>Online · siap dengerin kamu</span>';
+          }
+          pushAiMessage({
+            id: `ai-mood-${Date.now()}`,
+            sender: 'ai',
+            type: 'text',
+            text: replyText,
+            createdAt: Date.now()
+          });
+        }, 420);
+      }
+
+      function handleShowEncouragement() {
+        const quote = pickNonRepeat(ENCOURAGING_QUOTES, 'quote');
+        pushAiMessage({
+          id: `ai-q-${Date.now()}`,
+          sender: 'ai',
+          type: 'quote',
+          text: quote,
+          createdAt: Date.now()
+        });
+        showToast('Ini sedikit kata penyemangat buat kamu ✨');
+      }
+
+      function handleResetAiChat() {
+        if (!confirm('Mulai obrolan baru dengan Temen AI? Riwayat chat sebelumnya bakal dibersihkan.')) return;
+        state.aiTyping = false;
+        state.aiMood = null;
+        state.aiMessages = [createAiWelcomeMessage()];
+        saveStorage(STORAGE_KEYS.AI_CHAT, state.aiMessages);
+        saveStorage(STORAGE_KEYS.AI_MOOD, null);
+        renderAiMoodPills();
+        renderAiMessages();
+        scrollAiToBottom(false);
+        showToast('Obrolan baru dimulai 💗');
+      }
+
+      /* -------------------------------------------------------------------
+         12C. LATIHAN NAPAS DULU (4 DETIK TARIK · 4 TAHAN · 4 BUANG)
+         ------------------------------------------------------------------- */
+      const BREATH_PHASES = [
+        { key: 'inhale', label: 'Tarik', guide: 'Tarik napas pelan lewat hidung yaa... 🌬️', chipId: 'breathChipInhale' },
+        { key: 'hold',   label: 'Tahan', guide: 'Tahan bentar, rileksin bahu kamu... 🤍', chipId: 'breathChipHold' },
+        { key: 'exhale', label: 'Buang', guide: 'Buang napas pelan lewat mulut... fuhhh 🍃', chipId: 'breathChipExhale' }
+      ];
+      const BREATH_SECONDS = 4;
+      const BREATH_TOTAL_CYCLES = 3;
+
+      let breathState = {
+        timer: null,
+        running: false,
+        phaseIdx: 0,
+        secLeft: BREATH_SECONDS,
+        cycle: 1,
+        done: false
+      };
+
+      function updateBreathUI() {
+        const circle = document.getElementById('breathCircle');
+        const countEl = document.getElementById('breathCount');
+        const phaseEl = document.getElementById('breathPhaseInner');
+        const guideEl = document.getElementById('breathGuideText');
+        const infoEl = document.getElementById('breathCycleInfo');
+        const toggleBtn = document.getElementById('breathToggleBtn');
+        if (!circle) return;
+
+        const phase = BREATH_PHASES[breathState.phaseIdx];
+        BREATH_PHASES.forEach(p => {
+          const chip = document.getElementById(p.chipId);
+          if (chip) chip.classList.toggle('active', !breathState.done && p.key === phase.key);
+        });
+
+        circle.classList.remove('inhale', 'hold', 'exhale');
+        if (breathState.done) {
+          countEl.textContent = '✓';
+          phaseEl.textContent = 'Lega';
+          guideEl.textContent = 'Kerenn! Gimana, udah agak lebih tenang kan? 💗';
+          infoEl.textContent = `Selesai ${BREATH_TOTAL_CYCLES} siklus napas`;
+          toggleBtn.textContent = '▶ Mulai Lagi';
+          return;
+        }
+
+        if (breathState.running) circle.classList.add(phase.key);
+        countEl.textContent = String(breathState.secLeft);
+        phaseEl.textContent = phase.label;
+        guideEl.textContent = breathState.running ? phase.guide : 'Dijeda sebentar — lanjut kapan pun kamu siap 🤍';
+        infoEl.textContent = `Siklus ${breathState.cycle} dari ${BREATH_TOTAL_CYCLES}`;
+        toggleBtn.textContent = breathState.running ? '⏸️ Jeda' : '▶ Lanjut';
+      }
+
+      function tickBreath() {
+        if (!breathState.running || breathState.done) return;
+        breathState.secLeft -= 1;
+
+        if (breathState.secLeft <= 0) {
+          breathState.phaseIdx += 1;
+          if (breathState.phaseIdx >= BREATH_PHASES.length) {
+            breathState.phaseIdx = 0;
+            breathState.cycle += 1;
+            if (breathState.cycle > BREATH_TOTAL_CYCLES) {
+              breathState.done = true;
+              stopBreathingExercise();
+              updateBreathUI();
+              return;
+            }
+          }
+          breathState.secLeft = BREATH_SECONDS;
+        }
+        updateBreathUI();
+      }
+
+      function stopBreathingExercise() {
+        if (breathState.timer) {
+          clearInterval(breathState.timer);
+          breathState.timer = null;
+        }
+        breathState.running = false;
+      }
+
+      function startBreathingExercise(reset = false) {
+        stopBreathingExercise();
+        if (reset || breathState.done) {
+          breathState.phaseIdx = 0;
+          breathState.secLeft = BREATH_SECONDS;
+          breathState.cycle = 1;
+          breathState.done = false;
+        }
+        breathState.running = true;
+        // Force reflow agar transisi CSS circle selalu halus dari awal
+        const circle = document.getElementById('breathCircle');
+        if (circle) {
+          circle.classList.remove('inhale', 'hold', 'exhale');
+          void circle.offsetWidth;
+        }
+        updateBreathUI();
+        breathState.timer = setInterval(tickBreath, 1000);
+      }
+
+      function openBreathModal() {
+        openModal('breathModal');
+        setTimeout(() => startBreathingExercise(true), 120);
+      }
+
+      /* -------------------------------------------------------------------
+         13. EVENT LISTENERS
+         ------------------------------------------------------------------- */
+      function bindEvents() {
+        // Logo & navigasi halaman
+        document.getElementById('logoBtn').addEventListener('click', () => switchPage('feed'));
+        document.querySelectorAll('[data-page]').forEach(btn => {
+          btn.addEventListener('click', () => switchPage(btn.dataset.page));
+        });
+
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+        // Tombol buka modal tulis curhat
+        document.getElementById('openWriteHeader').addEventListener('click', openWriteModal);
+        document.getElementById('quickWriteBtn').addEventListener('click', openWriteModal);
+        document.getElementById('fabWriteBtn').addEventListener('click', openWriteModal);
+
+        // Promo card AI Temen Curhat di Beranda
+        const promoBtn = document.getElementById('openAiPromoBtn');
+        if (promoBtn) promoBtn.addEventListener('click', () => switchPage('ai'));
+
+        // Event AI Temen Curhat
+        document.getElementById('aiChatForm').addEventListener('submit', handleAiSend);
+        document.getElementById('aiResetChatBtn').addEventListener('click', handleResetAiChat);
+        document.getElementById('btnEncourage').addEventListener('click', handleShowEncouragement);
+        document.getElementById('btnBreathe').addEventListener('click', openBreathModal);
+
+        const aiInput = document.getElementById('aiChatInput');
+        aiInput.addEventListener('input', () => {
+          aiInput.style.height = 'auto';
+          aiInput.style.height = `${Math.min(aiInput.scrollHeight, 112)}px`;
+        });
+        aiInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            document.getElementById('aiChatForm').requestSubmit();
+          }
+        });
+
+        document.querySelectorAll('[data-ai-mood]').forEach(btn => {
+          btn.addEventListener('click', () => handleAiMoodClick(btn.dataset.aiMood));
+        });
+
+        document.getElementById('aiChatMessages').addEventListener('click', e => {
+          const btn = e.target.closest('[data-ai-action="more-quote"]');
+          if (btn) handleShowEncouragement();
+        });
+
+        // Kontrol Latihan Napas 4-4-4
+        document.getElementById('breathToggleBtn').addEventListener('click', () => {
+          if (breathState.done) {
+            startBreathingExercise(true);
+          } else if (breathState.running) {
+            stopBreathingExercise();
+            updateBreathUI();
+          } else {
+            startBreathingExercise(false);
+          }
+        });
+        document.getElementById('breathRestartBtn').addEventListener('click', () => {
+          startBreathingExercise(true);
+        });
+
+        // Acak identitas anonim di modal
+        document.getElementById('shuffleAnonBtn').addEventListener('click', () => {
+          let next = pickRandomAnon();
+          if (next.name === state.draftAnon.name) next = pickRandomAnon();
+          state.draftAnon = next;
+          document.getElementById('previewAvatar').textContent = next.emoji;
+          document.getElementById('previewName').textContent = next.name;
+        });
+
+        // Pilihan kategori & mood di modal
+        document.getElementById('modalCategoryChoices').addEventListener('click', e => {
+          const btn = e.target.closest('[data-draft-cat]');
+          if (!btn) return;
+          state.draftCategory = btn.dataset.draftCat;
+          renderModalChoices();
+        });
+
+        document.getElementById('modalMoodChoices').addEventListener('click', e => {
+          const btn = e.target.closest('[data-draft-mood]');
+          if (!btn) return;
+          state.draftMood = btn.dataset.draftMood;
+          renderModalChoices();
+        });
+
+        // Counter karakter textarea
+        document.getElementById('curhatInput').addEventListener('input', updateCharCounter);
+
+        // Submit curhat & laporan
+        document.getElementById('curhatForm').addEventListener('submit', handleSubmitCurhat);
+        document.getElementById('reportForm').addEventListener('submit', handleSubmitReport);
+
+        // Tutup modal (tombol X, Batal, klik backdrop, atau Escape)
+        document.querySelectorAll('[data-close]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', e => {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            closeModal('writeModal');
+            closeModal('reportModal');
+            closeModal('breathModal');
+          }
+        });
+
+        // Filter kategori di feed
+        document.getElementById('categoryFilterBar').addEventListener('click', e => {
+          const btn = e.target.closest('[data-cat]');
+          if (!btn) return;
+          state.selectedCategory = btn.dataset.cat;
+          renderCategoryBar();
+          renderFeed();
+        });
+
+        // Sort Terbaru / Terpopuler
+        document.querySelectorAll('.sort-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.sortBy = btn.dataset.sort;
+            document.querySelectorAll('.sort-btn').forEach(b => b.classList.toggle('active', b === btn));
+            renderFeed();
+          });
+        });
+
+        // Search input
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+        searchInput.addEventListener('input', () => {
+          state.searchQuery = searchInput.value;
+          searchClear.classList.toggle('show', state.searchQuery.length > 0);
+          renderFeed();
+        });
+        searchClear.addEventListener('click', () => {
+          searchInput.value = '';
+          state.searchQuery = '';
+          searchClear.classList.remove('show');
+          renderFeed();
+          searchInput.focus();
+        });
+
+        // Delegasi aksi pada kartu feed & trending (React, Komentar, Share, Laporkan)
+        document.addEventListener('click', e => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const postId = btn.dataset.id;
+
+          if (action === 'react') handleReaction(postId, btn.dataset.react, btn);
+          else if (action === 'toggle-comments') handleToggleComments(postId);
+          else if (action === 'share') handleShare(postId);
+          else if (action === 'report') openReportModal(postId);
+          else if (action === 'unhide') handleUnhide(postId);
+        });
+
+        // Delegasi submit komentar
+        document.addEventListener('submit', e => {
+          const form = e.target.closest('[data-comment-form]');
+          if (!form) return;
+          e.preventDefault();
+          handleSubmitComment(form.dataset.commentForm, form);
+        });
+
+        // Auto-grow textarea komentar & shortcut Ctrl/Cmd+Enter untuk kirim
+        document.addEventListener('input', e => {
+          if (e.target.classList.contains('comment-input')) {
+            e.target.style.height = 'auto';
+            e.target.style.height = `${Math.min(e.target.scrollHeight, 110)}px`;
+          }
+        });
+        document.addEventListener('keydown', e => {
+          if (e.target.classList.contains('comment-input') && (e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            const form = e.target.closest('[data-comment-form]');
+            if (form) form.requestSubmit();
+          }
+        });
+
+        // Reset data demo di halaman Tentang
+        document.getElementById('resetDataBtn').addEventListener('click', () => {
+          if (!confirm('Yakin ingin mengembalikan semua data ke 8 curhatan contoh awal?')) return;
+          state.posts = createDummyPosts();
+          state.myReacts = {};
+          state.reported = {};
+          state.openComments.clear();
+          saveStorage(STORAGE_KEYS.POSTS, state.posts);
+          saveStorage(STORAGE_KEYS.MY_REACTS, state.myReacts);
+          saveStorage(STORAGE_KEYS.REPORTED, state.reported);
+          switchPage('feed');
+          renderAll('today');
+          showToast('Data demo berhasil dikembalikan ✨');
+        });
+
+        // Update timestamp relatif setiap 1 menit
+        setInterval(() => {
+          document.querySelectorAll('.post-time[data-timestamp]').forEach(el => {
+            el.textContent = formatTimeAgo(Number(el.dataset.timestamp));
+          });
+        }, 60 * 1000);
+      }
+
+      /* -------------------------------------------------------------------
+         14. INISIALISASI APLIKASI
+         ------------------------------------------------------------------- */
+      initData();
+      bindEvents();
+      renderAll();
+      renderAiMoodPills();
+      renderAiMessages();
+      checkUrlHashHighlight();
+    })();
+  </script>
+</body>
+</html>
